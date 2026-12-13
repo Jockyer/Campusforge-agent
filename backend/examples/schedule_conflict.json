@@ -1,0 +1,12 @@
+{
+  "goal": "安排两个同时进行的社团岗位",
+  "task_type": "schedule",
+  "data": {
+    "members": [{"id": "m1", "available_times": ["09:00"], "roles": ["front", "support"]}],
+    "slots": [
+      {"id": "s1", "time": "09:00", "role": "front", "required": 1},
+      {"id": "s2", "time": "09:00", "role": "support", "required": 1}
+    ]
+  },
+  "constraints": {"max_shifts_per_member": 2}
+}

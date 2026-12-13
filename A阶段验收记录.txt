@@ -1,0 +1,32 @@
+CampusForge A 阶段验收记录
+一、2026-12-07 真实同济 AGI 历史实测（DeepSeek-V4.1-Flash）
+Schedule: deepseek -> schedule -> succeeded (719 ms)
+Table: deepseek -> table_summary -> awaiting_tool (1484 ms)
+Unknown: deepseek -> needs_clarification (891 ms)
+HTTP smoke passed: health, registry, OpenAPI, submit, read, miss, approval rejection, 404 and input validation.
+上述为此前真实模型调用记录；不作为性能承诺。本次复验未再次消耗模型额度。
+
+二、2026-12-09 交接包解压复验（使用原本机 Python 环境，不含在线模型请求）
+> python -m unittest discover -s tests -v
+test_classifier_receives_only_goal (test_core.AgentTests.test_classifier_receives_only_goal) ... ok
+test_hit_and_persistence (test_core.AgentTests.test_hit_and_persistence) ... ok
+test_infeasible_schedule (test_core.AgentTests.test_infeasible_schedule) ... ok
+test_invalid_fields (test_core.AgentTests.test_invalid_fields) ... ok
+test_miss_never_executes (test_core.AgentTests.test_miss_never_executes) ... ok
+test_role_and_shift_limit (test_core.AgentTests.test_role_and_shift_limit) ... ok
+test_unknown_and_classifier_failure (test_core.AgentTests.test_unknown_and_classifier_failure) ... ok
+test_auth_error_is_sanitized (test_deepseek.DeepSeekAdapterTests.test_auth_error_is_sanitized) ... ok
+test_direct_uses_process_local_opener (test_deepseek.DeepSeekAdapterTests.test_direct_uses_process_local_opener) ... ok
+test_unknown_model_type_is_not_executed (test_deepseek.DeepSeekAdapterTests.test_unknown_model_type_is_not_executed) ... ok
+test_valid_json_response (test_deepseek.DeepSeekAdapterTests.test_valid_json_response) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.095s
+
+OK
+
+> python http_smoke.py
+Schedule: mock -> schedule -> succeeded (0 ms)
+Table: mock -> table_summary -> awaiting_tool (0 ms)
+Unknown: mock -> needs_clarification (0 ms)
+HTTP smoke passed: health, registry, OpenAPI, submit, read, miss, approval rejection, 404 and input validation.

@@ -1,0 +1,16 @@
+{
+  "goal": "帮社团安排周五值班",
+  "data": {
+    "members": [
+      {"id": "m1", "available_times": ["09:00", "10:00"], "roles": ["front"]},
+      {"id": "m2", "available_times": ["09:00"], "roles": ["front", "support"]},
+      {"id": "m3", "available_times": ["10:00"], "roles": ["support"]}
+    ],
+    "slots": [
+      {"id": "s1", "time": "09:00", "role": "front", "required": 1},
+      {"id": "s2", "time": "09:00", "role": "support", "required": 1},
+      {"id": "s3", "time": "10:00", "role": "support", "required": 1}
+    ]
+  },
+  "constraints": {"max_shifts_per_member": 1}
+}

@@ -1,0 +1,5 @@
+{
+  "goal": "统计校园社团活动分类",
+  "data": {"rows": [{"category": "sports", "hours": 2}, {"category": "arts", "hours": 1}, {"category": "sports", "hours": 3}]},
+  "constraints": {"operation": "sum", "group_by": "category", "field": "hours"}
+}
