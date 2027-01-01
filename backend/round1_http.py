@@ -163,13 +163,38 @@ def run(folder, web):
               api("T10-unknown", "/tasks/unknown", expected=404)["detail"] == "TASK_NOT_FOUND"
               and api("E404", "/tasks/unknown/approval", yes, 404)["detail"] == "TASK_NOT_FOUND"
               and counts(db) == [8, 1, 1], "T10 GET only, 404 does not create tasks")
-        check(api("future", "/tasks", dict(raw, task_type="interview_schedule"), 201)["status"]
-              == "needs_clarification", "I2 task type is not active")
+        check(api("future", "/tasks", dict(raw, task_type="unknown_type"), 201)["status"]
+              == "needs_clarification", "unknown type")
+        check(api("mislabeled", "/tasks", dict(raw, task_type="interview_schedule"), 201)["status"]
+              == "invalid_input", "schedule is not interview data")
+        fixtures = ROOT.parent / "docs" / "a-round1" / "interview"
+        history = {}
+        for case in ("I01", "I02", "I03", "I04", "I05"):
+            body = json.loads((fixtures / (case + ".json")).read_text(encoding="utf-8"))
+            task = api(case, "/tasks", body, 201)
+            history[case] = task
+            if case == "I02":
+                check(task["status"] == "invalid_input" and "s9" in task["error"]["message"]
+                      and task["error"]["path"] == "data.candidates[1].available_slots[0]", case)
+            elif not (ROOT / "campusforge" / "b_interview_solver.py").exists():
+                check(task["status"] == "failed" and task["error"]["code"] == "INTERVIEW_SOLVER_UNAVAILABLE", case)
+            elif case in ("I03", "I04"):
+                check(task["status"] == "infeasible" and task["output"] is None, case)
+            else:
+                expected = json.loads((fixtures / (case + ".output.json")).read_text(encoding="utf-8"))
+                check(task["status"] == "succeeded" and task["output"] == expected, case)
+            check(api(case + "-read", "/tasks/" + task["task_id"]) == task, case + " snapshot")
         table = api("sum", "/tasks", read("table_summary"), 201)
         check(table["status"] == "awaiting_tool" and
               api("sum-approved", "/tasks/" + table["task_id"] + "/approval", yes)["output"] ==
               {"groups": [{"group": "arts", "value": 1}, {"group": "sports", "value": 5}]},
               "sum approval independent from schedule")
+    with server(db) as (api, _):
+        check(history["I01"]["task_id"] != history["I05"]["task_id"], "J03 new version")
+        for case in ("I01", "I05"):
+            original = history[case]
+            check(api(case + "-restart", "/tasks/" + original["task_id"]) == original,
+                  "J03 " + case + " unchanged across process restart")
     with server(folder / "reject.sqlite") as (api, _):
         pending = api("T06", "/tasks", raw, 201)
         path = "/tasks/" + pending["task_id"] + "/approval"
