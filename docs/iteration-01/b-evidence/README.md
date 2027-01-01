@@ -37,7 +37,7 @@ CAMPUSFORGE_DB="$(mktemp -d)/test.sqlite" python -m unittest discover -s tests -
 | `validation_report_id`, `validation_report_sha256` | 可信 B 生成的与 candidate_sha256、spec、artifact、policy 绑定的报告；实际 probe、fixture/负例、隔离策略、环境、源码/证据摘要及通过/失败状态；无实际结果不得伪造 |
 | `generation_source`, `model_id`, `generated_at`, `elapsed_ms`, `token_usage` | 审批可见脱敏来源记录；未知项写“未提供”，不影响业务结果的身份计算 |
 
-审批请求仍 `POST /tasks/{id}/approval`、布尔 `accepted`，由 A 保存任务输入快照、B 保存候选和验证记录；批准时从持久化记录按 `task_id` 重新读取、校验候选身份/报告/策略和原输入快照，事务内绑定一个决定及实现身份，重复同决定返回原结果、反向 409。业务执行只允许验证通过且批准的原实现，重新核对 artifact digest、策略绑定和实际输入摘要；拒绝不执行、不登记为可用工具；预算/隔离失败、异常输出为 failed，业务无解只能在有正确求解结论时为 infeasible。不依赖已批准固定值班工具的旧授权；同一 `(tool_id,version)` 不可重绑另一候选摘要，差异需升版/验证/审批。跨进程重启从持久化对象读取复核，保持既有固定工具授权；具体表结构、事务和恢复语义待 A/B 确认。不得在事务中无限阻塞长时间生成；实施时单独定义可恢复的执行登记与结果提交机制。
+审批请求仍使用 `POST /tasks/{task_id}/approval`，HTTP 请求体严格为 `{"approved": true}` 或 `{"approved": false}`（布尔字段 `approved`；`accepted` 仅是内部审批参数/数据库列，不是 HTTP 字段，错误字段或非布尔值返回 422），由 A 保存任务输入快照、B 保存候选和验证记录；批准时从持久化记录按 `task_id` 重新读取、校验候选身份/报告/策略和原输入快照，事务内绑定一个决定及实现身份，重复同决定返回原结果、反向 409。业务执行只允许验证通过且批准的原实现，重新核对 artifact digest、策略绑定和实际输入摘要；拒绝不执行、不登记为可用工具；预算/隔离失败、异常输出为 failed，业务无解只能在有正确求解结论时为 infeasible。不依赖已批准固定值班工具的旧授权；同一 `(tool_id,version)` 不可重绑另一候选摘要，差异需升版/验证/审批。跨进程重启从持久化对象读取复核，保持既有固定工具授权；具体表结构、事务和恢复语义待 A/B 确认。不得在事务中无限阻塞长时间生成；实施时单独定义可恢复的执行登记与结果提交机制。
 
 合法输入新值不改变候选身份；每次执行记录新的 task_id/trace_id、可信 `executed_input_sha256`、已批准 candidate_sha256、报告摘要和运行状态，独立校验输出；相同规格/实现/策略直接复用。未批准的生成候选不加入 HANDLERS 固定白名单，不伪造通过、拒绝或成功结果。A 当前的类型分派和 B `_run` 错误码均未改。
 
