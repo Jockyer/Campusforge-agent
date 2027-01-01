@@ -99,7 +99,8 @@ def validate_interview_request(request):
     for name, people in (('candidate', candidates), ('interviewer', interviewers)):
         for person in people.values():
             _ids(person['available_slots'], 24, f'{name}.available_slots')
-            _check(set(person['available_slots']) <= set(slots), f'{name}.available_slots: unknown slot', e)
+            unknown = sorted(set(person['available_slots']) - set(slots))
+            _check(not unknown, f'{name} {person["id"]}.available_slots: unknown slot {unknown}', e)
             if name == 'candidate':
                 _check(_identifier(person['department']), 'candidate.department', e)
             else:
