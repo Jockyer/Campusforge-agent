@@ -1,0 +1,42 @@
+.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+START limits.sqlite 28180 http://127.0.0.1:30334
+PASS health B/mock
+test_13_slots_24_places (test_a_round1_limits.ScheduleLimits.test_13_slots_24_places) ... ok
+test_16_members_12_slots_24_places (test_a_round1_limits.ScheduleLimits.test_16_members_12_slots_24_places) ... ok
+test_17_members (test_a_round1_limits.ScheduleLimits.test_17_members) ... ok
+test_25_places (test_a_round1_limits.ScheduleLimits.test_25_places) ... ok
+STOP 28180
+test_actual_a_plus_b_in_mock_classification_mode (test_b_restart.TestDiskRestart.test_actual_a_plus_b_in_mock_classification_mode) ... ok
+test_approval_and_version_survive_process_restart (test_b_restart.TestDiskRestart.test_approval_and_version_survive_process_restart) ... ok
+test_approval_registry_and_changed_input (test_b_round1_acceptance.Round1Acceptance.test_approval_registry_and_changed_input) ... ok
+test_denial_does_not_execute (test_b_round1_acceptance.Round1Acceptance.test_denial_does_not_execute) ... ok
+test_headcount (test_b_round1_acceptance.Round1Acceptance.test_headcount) ... ok
+test_invalid_input_not_approved (test_b_round1_acceptance.Round1Acceptance.test_invalid_input_not_approved) ... ok
+test_normal_and_multi_seat (test_b_round1_acceptance.Round1Acceptance.test_normal_and_multi_seat) ... ok
+test_qualification (test_b_round1_acceptance.Round1Acceptance.test_qualification) ... ok
+test_shift_limit (test_b_round1_acceptance.Round1Acceptance.test_shift_limit) ... ok
+test_time_conflict (test_b_round1_acceptance.Round1Acceptance.test_time_conflict) ... ok
+test_classifier_receives_only_goal (test_core.AgentTests.test_classifier_receives_only_goal) ... ok
+test_hit_and_persistence (test_core.AgentTests.test_hit_and_persistence) ... ok
+test_infeasible_schedule (test_core.AgentTests.test_infeasible_schedule) ... ok
+test_invalid_fields (test_core.AgentTests.test_invalid_fields) ... ok
+test_miss_never_executes (test_core.AgentTests.test_miss_never_executes) ... ok
+test_role_and_shift_limit (test_core.AgentTests.test_role_and_shift_limit) ... ok
+test_unknown_and_classifier_failure (test_core.AgentTests.test_unknown_and_classifier_failure) ... ok
+test_auth_error_is_sanitized (test_deepseek.DeepSeekAdapterTests.test_auth_error_is_sanitized) ... ok
+test_direct_uses_process_local_opener (test_deepseek.DeepSeekAdapterTests.test_direct_uses_process_local_opener) ... ok
+test_unknown_model_type_is_not_executed (test_deepseek.DeepSeekAdapterTests.test_unknown_model_type_is_not_executed) ... ok
+test_valid_json_response (test_deepseek.DeepSeekAdapterTests.test_valid_json_response) ... ok
+test_rejection_does_not_execute (test_stage_b.TestHTTP.test_rejection_does_not_execute) ... ok
+test_remote_and_unknown_approval (test_stage_b.TestHTTP.test_remote_and_unknown_approval) ... ok
+test_roster_and_reuse_in_new_app (test_stage_b.TestHTTP.test_roster_and_reuse_in_new_app) ... ok
+test_stage_a_still_returns_409 (test_stage_b.TestHTTP.test_stage_a_still_returns_409) ... ok
+test_table_and_approval_gate (test_stage_b.TestHTTP.test_table_and_approval_gate) ... ok
+test_200_small_against_exhaustive_search (test_stage_b.TestScheduling.test_200_small_against_exhaustive_search) ... ok
+test_two_seats_one_slot_and_shift_limit (test_stage_b.TestScheduling.test_two_seats_one_slot_and_shift_limit) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 18.238s
+
+OK

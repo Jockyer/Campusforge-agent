@@ -1,0 +1,4128 @@
+[
+  {
+    "case": "health",
+    "db": "main.sqlite",
+    "pid": 24144,
+    "method": "GET",
+    "path": "/health",
+    "request": null,
+    "http": 200,
+    "response": {
+      "status": "ok",
+      "mode": "mock",
+      "stage": "B"
+    }
+  },
+  {
+    "case": "T01-empty",
+    "db": "main.sqlite",
+    "pid": 24144,
+    "method": "GET",
+    "path": "/tools",
+    "request": null,
+    "http": 200,
+    "response": {
+      "tools": []
+    }
+  },
+  {
+    "case": "T01",
+    "db": "main.sqlite",
+    "pid": 24144,
+    "method": "POST",
+    "path": "/tasks",
+    "request": {
+      "goal": "迎新咨询台值班排班",
+      "data": {
+        "members": [
+          {
+            "id": "m1",
+            "available_times": [
+              "09:00",
+              "10:00"
+            ],
+            "roles": [
+              "front"
+            ]
+          },
+          {
+            "id": "m2",
+            "available_times": [
+              "09:00"
+            ],
+            "roles": [
+              "front",
+              "support"
+            ]
+          },
+          {
+            "id": "m3",
+            "available_times": [
+              "10:00"
+            ],
+            "roles": [
+              "support"
+            ]
+          }
+        ],
+        "slots": [
+          {
+            "id": "s1",
+            "time": "09:00",
+            "role": "front",
+            "required": 1
+          },
+          {
+            "id": "s2",
+            "time": "09:00",
+            "role": "support",
+            "required": 1
+          },
+          {
+            "id": "s3",
+            "time": "10:00",
+            "role": "support",
+            "required": 1
+          }
+        ]
+      },
+      "constraints": {
+        "max_shifts_per_member": 1
+      },
+      "task_type": "schedule"
+    },
+    "http": 201,
+    "response": {
+      "task_id": "66779edf-6ef2-4a11-949a-c21752335fca",
+      "trace_id": "66779edf-6ef2-4a11-949a-c21752335fca",
+      "status": "awaiting_tool",
+      "task_type": "schedule",
+      "output": null,
+      "tool_id": "campus.schedule",
+      "version": "1.0.0",
+      "tool_spec": {
+        "tool_id": "campus.schedule",
+        "version": "1.0.0",
+        "task_type": "schedule",
+        "description": "在可用时间、岗位资格、同一时段不重复及每人班次上限约束下安排所有岗位。",
+        "input_schema": {
+          "type": "object",
+          "required": [
+            "data",
+            "constraints"
+          ],
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "members",
+                "slots"
+              ],
+              "properties": {
+                "members": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "available_times",
+                      "roles"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "available_times": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 80
+                        },
+                        "minItems": 1,
+                        "maxItems": 32
+                      },
+                      "roles": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 80
+                        },
+                        "minItems": 1,
+                        "maxItems": 32
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "minItems": 1,
+                  "maxItems": 16
+                },
+                "slots": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "time",
+                      "role",
+                      "required"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "time": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "role": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "required": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 16
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "minItems": 1,
+                  "maxItems": 12
+                }
+              },
+              "additionalProperties": false
+            },
+            "constraints": {
+              "type": "object",
+              "required": [
+                "max_shifts_per_member"
+              ],
+              "properties": {
+                "max_shifts_per_member": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 12
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "https://json-schema.org/draft/2020-12/schema"
+        },
+        "output_schema": {
+          "type": "object",
+          "required": [
+            "assignments"
+          ],
+          "properties": {
+            "assignments": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "slot_id",
+                  "member_id"
+                ],
+                "properties": {
+                  "slot_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "member_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "applicability": [
+          "最多 16 人、12 个岗位时段、24 个排班位置",
+          "所有岗位必须满足所需人数；无解时返回 infeasible"
+        ],
+        "test_cases": [
+          "正常排班",
+          "成员时间冲突",
+          "人员资格不满足",
+          "超出班次上限"
+        ],
+        "permissions": {
+          "network": false,
+          "filesystem": false,
+          "system_operations": false
+        }
+      },
+      "task_input": {
+        "data": {
+          "members": [
+            {
+              "id": "m1",
+              "available_times": [
+                "09:00",
+                "10:00"
+              ],
+              "roles": [
+                "front"
+              ]
+            },
+            {
+              "id": "m2",
+              "available_times": [
+                "09:00"
+              ],
+              "roles": [
+                "front",
+                "support"
+              ]
+            },
+            {
+              "id": "m3",
+              "available_times": [
+                "10:00"
+              ],
+              "roles": [
+                "support"
+              ]
+            }
+          ],
+          "slots": [
+            {
+              "id": "s1",
+              "time": "09:00",
+              "role": "front",
+              "required": 1
+            },
+            {
+              "id": "s2",
+              "time": "09:00",
+              "role": "support",
+              "required": 1
+            },
+            {
+              "id": "s3",
+              "time": "10:00",
+              "role": "support",
+              "required": 1
+            }
+          ]
+        },
+        "constraints": {
+          "max_shifts_per_member": 1
+        }
+      },
+      "error": null,
+      "duration_ms": 15,
+      "trace": [
+        {
+          "state": "received",
+          "message": "收到任务",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "interpreting",
+          "message": "解析目标与任务类型",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "searching",
+          "message": "按类型和输入契约检索已批准工具",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "awaiting_tool",
+          "message": "没有匹配工具，已生成结构化规格，等待 B 阶段接手",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "awaiting_tool",
+          "message": "固定白名单候选已验证，待人工审批；未调用代码生成模型",
+          "elapsed_ms": 15
+        }
+      ],
+      "mode": "mock",
+      "classification_source": "explicit"
+    }
+  },
+  {
+    "case": "T01-pending",
+    "db": "main.sqlite",
+    "pid": 24144,
+    "method": "GET",
+    "path": "/tools",
+    "request": null,
+    "http": 200,
+    "response": {
+      "tools": []
+    }
+  },
+  {
+    "case": "E422-bool",
+    "db": "main.sqlite",
+    "pid": 24144,
+    "method": "POST",
+    "path": "/tasks/66779edf-6ef2-4a11-949a-c21752335fca/approval",
+    "request": {
+      "approved": 1
+    },
+    "http": 422,
+    "response": {
+      "detail": "INVALID_APPROVAL_REQUEST"
+    }
+  },
+  {
+    "case": "E422-extra",
+    "db": "main.sqlite",
+    "pid": 24144,
+    "method": "POST",
+    "path": "/tasks/66779edf-6ef2-4a11-949a-c21752335fca/approval",
+    "request": {
+      "approved": true,
+      "note": ""
+    },
+    "http": 422,
+    "response": {
+      "detail": "INVALID_APPROVAL_REQUEST"
+    }
+  },
+  {
+    "case": "E422-body",
+    "db": "main.sqlite",
+    "pid": 24144,
+    "method": "POST",
+    "path": "/tasks",
+    "request": [],
+    "http": 422,
+    "response": {
+      "detail": [
+        {
+          "type": "dict_type",
+          "loc": [
+            "body"
+          ],
+          "msg": "Input should be a valid dictionary",
+          "input": []
+        }
+      ]
+    }
+  },
+  {
+    "case": "E422-stable",
+    "db": "main.sqlite",
+    "pid": 24144,
+    "method": "GET",
+    "path": "/tasks/66779edf-6ef2-4a11-949a-c21752335fca",
+    "request": null,
+    "http": 200,
+    "response": {
+      "classification_source": "explicit",
+      "duration_ms": 15,
+      "error": null,
+      "mode": "mock",
+      "output": null,
+      "status": "awaiting_tool",
+      "task_id": "66779edf-6ef2-4a11-949a-c21752335fca",
+      "task_input": {
+        "constraints": {
+          "max_shifts_per_member": 1
+        },
+        "data": {
+          "members": [
+            {
+              "available_times": [
+                "09:00",
+                "10:00"
+              ],
+              "id": "m1",
+              "roles": [
+                "front"
+              ]
+            },
+            {
+              "available_times": [
+                "09:00"
+              ],
+              "id": "m2",
+              "roles": [
+                "front",
+                "support"
+              ]
+            },
+            {
+              "available_times": [
+                "10:00"
+              ],
+              "id": "m3",
+              "roles": [
+                "support"
+              ]
+            }
+          ],
+          "slots": [
+            {
+              "id": "s1",
+              "required": 1,
+              "role": "front",
+              "time": "09:00"
+            },
+            {
+              "id": "s2",
+              "required": 1,
+              "role": "support",
+              "time": "09:00"
+            },
+            {
+              "id": "s3",
+              "required": 1,
+              "role": "support",
+              "time": "10:00"
+            }
+          ]
+        }
+      },
+      "task_type": "schedule",
+      "tool_id": "campus.schedule",
+      "tool_spec": {
+        "applicability": [
+          "最多 16 人、12 个岗位时段、24 个排班位置",
+          "所有岗位必须满足所需人数；无解时返回 infeasible"
+        ],
+        "description": "在可用时间、岗位资格、同一时段不重复及每人班次上限约束下安排所有岗位。",
+        "input_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": false,
+          "properties": {
+            "constraints": {
+              "additionalProperties": false,
+              "properties": {
+                "max_shifts_per_member": {
+                  "maximum": 12,
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "max_shifts_per_member"
+              ],
+              "type": "object"
+            },
+            "data": {
+              "additionalProperties": false,
+              "properties": {
+                "members": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "available_times": {
+                        "items": {
+                          "maxLength": 80,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "maxItems": 32,
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "id": {
+                        "maxLength": 80,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "roles": {
+                        "items": {
+                          "maxLength": 80,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "maxItems": 32,
+                        "minItems": 1,
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "available_times",
+                      "roles"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 16,
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "slots": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "maxLength": 80,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "required": {
+                        "maximum": 16,
+                        "minimum": 1,
+                        "type": "integer"
+                      },
+                      "role": {
+                        "maxLength": 80,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "time": {
+                        "maxLength": 80,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "time",
+                      "role",
+                      "required"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 12,
+                  "minItems": 1,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "members",
+                "slots"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "data",
+            "constraints"
+          ],
+          "type": "object"
+        },
+        "output_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "assignments": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "member_id": {
+                    "maxLength": 80,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "slot_id": {
+                    "maxLength": 80,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "slot_id",
+                  "member_id"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "assignments"
+          ],
+          "type": "object"
+        },
+        "permissions": {
+          "filesystem": false,
+          "network": false,
+          "system_operations": false
+        },
+        "task_type": "schedule",
+        "test_cases": [
+          "正常排班",
+          "成员时间冲突",
+          "人员资格不满足",
+          "超出班次上限"
+        ],
+        "tool_id": "campus.schedule",
+        "version": "1.0.0"
+      },
+      "trace": [
+        {
+          "elapsed_ms": 0,
+          "message": "收到任务",
+          "state": "received"
+        },
+        {
+          "elapsed_ms": 0,
+          "message": "解析目标与任务类型",
+          "state": "interpreting"
+        },
+        {
+          "elapsed_ms": 0,
+          "message": "按类型和输入契约检索已批准工具",
+          "state": "searching"
+        },
+        {
+          "elapsed_ms": 0,
+          "message": "没有匹配工具，已生成结构化规格，等待 B 阶段接手",
+          "state": "awaiting_tool"
+        },
+        {
+          "elapsed_ms": 15,
+          "message": "固定白名单候选已验证，待人工审批；未调用代码生成模型",
+          "state": "awaiting_tool"
+        }
+      ],
+      "trace_id": "66779edf-6ef2-4a11-949a-c21752335fca",
+      "version": "1.0.0"
+    }
+  },
+  {
+    "case": "T01-approved",
+    "db": "main.sqlite",
+    "pid": 24144,
+    "method": "POST",
+    "path": "/tasks/66779edf-6ef2-4a11-949a-c21752335fca/approval",
+    "request": {
+      "approved": true
+    },
+    "http": 200,
+    "response": {
+      "classification_source": "explicit",
+      "duration_ms": 30,
+      "error": null,
+      "mode": "mock",
+      "output": {
+        "assignments": [
+          {
+            "slot_id": "s1",
+            "member_id": "m1"
+          },
+          {
+            "slot_id": "s2",
+            "member_id": "m2"
+          },
+          {
+            "slot_id": "s3",
+            "member_id": "m3"
+          }
+        ]
+      },
+      "status": "succeeded",
+      "task_id": "66779edf-6ef2-4a11-949a-c21752335fca",
+      "task_input": {
+        "constraints": {
+          "max_shifts_per_member": 1
+        },
+        "data": {
+          "members": [
+            {
+              "available_times": [
+                "09:00",
+                "10:00"
+              ],
+              "id": "m1",
+              "roles": [
+                "front"
+              ]
+            },
+            {
+              "available_times": [
+                "09:00"
+              ],
+              "id": "m2",
+              "roles": [
+                "front",
+                "support"
+              ]
+            },
+            {
+              "available_times": [
+                "10:00"
+              ],
+              "id": "m3",
+              "roles": [
+                "support"
+              ]
+            }
+          ],
+          "slots": [
+            {
+              "id": "s1",
+              "required": 1,
+              "role": "front",
+              "time": "09:00"
+            },
+            {
+              "id": "s2",
+              "required": 1,
+              "role": "support",
+              "time": "09:00"
+            },
+            {
+              "id": "s3",
+              "required": 1,
+              "role": "support",
+              "time": "10:00"
+            }
+          ]
+        }
+      },
+      "task_type": "schedule",
+      "tool_id": "campus.schedule",
+      "tool_spec": null,
+      "trace": [
+        {
+          "elapsed_ms": 0,
+          "message": "收到任务",
+          "state": "received"
+        },
+        {
+          "elapsed_ms": 0,
+          "message": "解析目标与任务类型",
+          "state": "interpreting"
+        },
+        {
+          "elapsed_ms": 0,
+          "message": "按类型和输入契约检索已批准工具",
+          "state": "searching"
+        },
+        {
+          "elapsed_ms": 0,
+          "message": "没有匹配工具，已生成结构化规格，等待 B 阶段接手",
+          "state": "awaiting_tool"
+        },
+        {
+          "elapsed_ms": 15,
+          "message": "固定白名单候选已验证，待人工审批；未调用代码生成模型",
+          "state": "awaiting_tool"
+        },
+        {
+          "state": "executing",
+          "message": "人工批准，执行已验证固定工具",
+          "elapsed_ms": 30
+        },
+        {
+          "state": "succeeded",
+          "message": "固定白名单工具执行成功",
+          "elapsed_ms": 30
+        }
+      ],
+      "trace_id": "66779edf-6ef2-4a11-949a-c21752335fca",
+      "version": "1.0.0"
+    }
+  },
+  {
+    "case": "T01-tools",
+    "db": "main.sqlite",
+    "pid": 24144,
+    "method": "GET",
+    "path": "/tools",
+    "request": null,
+    "http": 200,
+    "response": {
+      "tools": [
+        {
+          "applicability": [
+            "最多 16 人、12 个岗位时段、24 个排班位置",
+            "所有岗位必须满足所需人数；无解时返回 infeasible"
+          ],
+          "description": "在可用时间、岗位资格、同一时段不重复及每人班次上限约束下安排所有岗位。",
+          "input_schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "additionalProperties": false,
+            "properties": {
+              "constraints": {
+                "additionalProperties": false,
+                "properties": {
+                  "max_shifts_per_member": {
+                    "maximum": 12,
+                    "minimum": 1,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "max_shifts_per_member"
+                ],
+                "type": "object"
+              },
+              "data": {
+                "additionalProperties": false,
+                "properties": {
+                  "members": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "available_times": {
+                          "items": {
+                            "maxLength": 80,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "maxItems": 32,
+                          "minItems": 1,
+                          "type": "array"
+                        },
+                        "id": {
+                          "maxLength": 80,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "roles": {
+                          "items": {
+                            "maxLength": 80,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "maxItems": 32,
+                          "minItems": 1,
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "available_times",
+                        "roles"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 16,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "slots": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "maxLength": 80,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "required": {
+                          "maximum": 16,
+                          "minimum": 1,
+                          "type": "integer"
+                        },
+                        "role": {
+                          "maxLength": 80,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "time": {
+                          "maxLength": 80,
+                          "minLength": 1,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "time",
+                        "role",
+                        "required"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 12,
+                    "minItems": 1,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "members",
+                  "slots"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "data",
+              "constraints"
+            ],
+            "type": "object"
+          },
+          "output_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "assignments": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "member_id": {
+                      "maxLength": 80,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "slot_id": {
+                      "maxLength": 80,
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "slot_id",
+                    "member_id"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "assignments"
+            ],
+            "type": "object"
+          },
+          "permissions": {
+            "filesystem": false,
+            "network": false,
+            "system_operations": false
+          },
+          "task_type": "schedule",
+          "test_cases": [
+            "正常排班",
+            "成员时间冲突",
+            "人员资格不满足",
+            "超出班次上限"
+          ],
+          "tool_id": "campus.schedule",
+          "version": "1.0.0",
+          "status": "approved",
+          "implementation": "vetted_fixed"
+        }
+      ]
+    }
+  },
+  {
+    "case": "T02",
+    "db": "main.sqlite",
+    "pid": 24144,
+    "method": "POST",
+    "path": "/tasks",
+    "request": {
+      "goal": "迎新咨询台值班排班",
+      "data": {
+        "members": [
+          {
+            "id": "m1",
+            "available_times": [
+              "09:00",
+              "10:00"
+            ],
+            "roles": [
+              "support"
+            ]
+          },
+          {
+            "id": "m2",
+            "available_times": [
+              "09:00"
+            ],
+            "roles": [
+              "front",
+              "support"
+            ]
+          },
+          {
+            "id": "m3",
+            "available_times": [
+              "10:00"
+            ],
+            "roles": [
+              "support"
+            ]
+          }
+        ],
+        "slots": [
+          {
+            "id": "s1",
+            "time": "09:00",
+            "role": "front",
+            "required": 1
+          },
+          {
+            "id": "s2",
+            "time": "09:00",
+            "role": "support",
+            "required": 1
+          },
+          {
+            "id": "s3",
+            "time": "10:00",
+            "role": "support",
+            "required": 1
+          }
+        ]
+      },
+      "constraints": {
+        "max_shifts_per_member": 1
+      },
+      "task_type": "schedule"
+    },
+    "http": 201,
+    "response": {
+      "task_id": "4a663ded-2058-47fd-b780-debe20acaa81",
+      "trace_id": "4a663ded-2058-47fd-b780-debe20acaa81",
+      "status": "succeeded",
+      "task_type": "schedule",
+      "output": {
+        "assignments": [
+          {
+            "slot_id": "s2",
+            "member_id": "m1"
+          },
+          {
+            "slot_id": "s1",
+            "member_id": "m2"
+          },
+          {
+            "slot_id": "s3",
+            "member_id": "m3"
+          }
+        ]
+      },
+      "tool_id": "campus.schedule",
+      "version": "1.0.0",
+      "tool_spec": null,
+      "task_input": {
+        "data": {
+          "members": [
+            {
+              "id": "m1",
+              "available_times": [
+                "09:00",
+                "10:00"
+              ],
+              "roles": [
+                "support"
+              ]
+            },
+            {
+              "id": "m2",
+              "available_times": [
+                "09:00"
+              ],
+              "roles": [
+                "front",
+                "support"
+              ]
+            },
+            {
+              "id": "m3",
+              "available_times": [
+                "10:00"
+              ],
+              "roles": [
+                "support"
+              ]
+            }
+          ],
+          "slots": [
+            {
+              "id": "s1",
+              "time": "09:00",
+              "role": "front",
+              "required": 1
+            },
+            {
+              "id": "s2",
+              "time": "09:00",
+              "role": "support",
+              "required": 1
+            },
+            {
+              "id": "s3",
+              "time": "10:00",
+              "role": "support",
+              "required": 1
+            }
+          ]
+        },
+        "constraints": {
+          "max_shifts_per_member": 1
+        }
+      },
+      "error": null,
+      "duration_ms": 0,
+      "trace": [
+        {
+          "state": "received",
+          "message": "收到任务",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "interpreting",
+          "message": "解析目标与任务类型",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "searching",
+          "message": "按类型和输入契约检索已批准工具",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "awaiting_tool",
+          "message": "没有匹配工具，已生成结构化规格，等待 B 阶段接手",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "executing",
+          "message": "命中已批准固定工具，复用相同规格和版本",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "succeeded",
+          "message": "固定白名单工具执行成功",
+          "elapsed_ms": 0
+        }
+      ],
+      "mode": "mock",
+      "classification_source": "explicit"
+    }
+  },
+  {
+    "case": "E409",
+    "db": "main.sqlite",
+    "pid": 24144,
+    "method": "POST",
+    "path": "/tasks/4a663ded-2058-47fd-b780-debe20acaa81/approval",
+    "request": {
+      "approved": true
+    },
+    "http": 409,
+    "response": {
+      "detail": "TASK_NOT_AWAITING_APPROVAL"
+    }
+  },
+  {
+    "case": "T03-short",
+    "db": "main.sqlite",
+    "pid": 24144,
+    "method": "POST",
+    "path": "/tasks",
+    "request": {
+      "goal": "迎新咨询台值班排班",
+      "data": {
+        "members": [
+          {
+            "id": "m1",
+            "available_times": [
+              "09:00",
+              "10:00"
+            ],
+            "roles": [
+              "front"
+            ]
+          },
+          {
+            "id": "m2",
+            "available_times": [
+              "09:00"
+            ],
+            "roles": [
+              "front",
+              "support"
+            ]
+          }
+        ],
+        "slots": [
+          {
+            "id": "s1",
+            "time": "09:00",
+            "role": "front",
+            "required": 1
+          },
+          {
+            "id": "s2",
+            "time": "09:00",
+            "role": "support",
+            "required": 1
+          },
+          {
+            "id": "s3",
+            "time": "10:00",
+            "role": "support",
+            "required": 1
+          }
+        ]
+      },
+      "constraints": {
+        "max_shifts_per_member": 1
+      },
+      "task_type": "schedule"
+    },
+    "http": 201,
+    "response": {
+      "task_id": "8bbdc544-f063-45a4-8578-52c53608e757",
+      "trace_id": "8bbdc544-f063-45a4-8578-52c53608e757",
+      "status": "infeasible",
+      "task_type": "schedule",
+      "output": null,
+      "tool_id": "campus.schedule",
+      "version": "1.0.0",
+      "tool_spec": null,
+      "task_input": {
+        "data": {
+          "members": [
+            {
+              "id": "m1",
+              "available_times": [
+                "09:00",
+                "10:00"
+              ],
+              "roles": [
+                "front"
+              ]
+            },
+            {
+              "id": "m2",
+              "available_times": [
+                "09:00"
+              ],
+              "roles": [
+                "front",
+                "support"
+              ]
+            }
+          ],
+          "slots": [
+            {
+              "id": "s1",
+              "time": "09:00",
+              "role": "front",
+              "required": 1
+            },
+            {
+              "id": "s2",
+              "time": "09:00",
+              "role": "support",
+              "required": 1
+            },
+            {
+              "id": "s3",
+              "time": "10:00",
+              "role": "support",
+              "required": 1
+            }
+          ]
+        },
+        "constraints": {
+          "max_shifts_per_member": 1
+        }
+      },
+      "error": {
+        "code": "NO_FEASIBLE_SCHEDULE",
+        "message": "给定约束下无可行排班"
+      },
+      "duration_ms": 0,
+      "trace": [
+        {
+          "state": "received",
+          "message": "收到任务",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "interpreting",
+          "message": "解析目标与任务类型",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "searching",
+          "message": "按类型和输入契约检索已批准工具",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "awaiting_tool",
+          "message": "没有匹配工具，已生成结构化规格，等待 B 阶段接手",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "executing",
+          "message": "命中已批准固定工具，复用相同规格和版本",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "infeasible",
+          "message": "给定约束下无可行排班",
+          "elapsed_ms": 0
+        }
+      ],
+      "mode": "mock",
+      "classification_source": "explicit"
+    }
+  },
+  {
+    "case": "T03-conflict",
+    "db": "main.sqlite",
+    "pid": 24144,
+    "method": "POST",
+    "path": "/tasks",
+    "request": {
+      "goal": "安排两个同时进行的社团岗位",
+      "task_type": "schedule",
+      "data": {
+        "members": [
+          {
+            "id": "m1",
+            "available_times": [
+              "09:00"
+            ],
+            "roles": [
+              "front",
+              "support"
+            ]
+          }
+        ],
+        "slots": [
+          {
+            "id": "s1",
+            "time": "09:00",
+            "role": "front",
+            "required": 1
+          },
+          {
+            "id": "s2",
+            "time": "09:00",
+            "role": "support",
+            "required": 1
+          }
+        ]
+      },
+      "constraints": {
+        "max_shifts_per_member": 2
+      }
+    },
+    "http": 201,
+    "response": {
+      "task_id": "50e54780-b7e4-4b38-8150-c20f0a0b3530",
+      "trace_id": "50e54780-b7e4-4b38-8150-c20f0a0b3530",
+      "status": "infeasible",
+      "task_type": "schedule",
+      "output": null,
+      "tool_id": "campus.schedule",
+      "version": "1.0.0",
+      "tool_spec": null,
+      "task_input": {
+        "data": {
+          "members": [
+            {
+              "id": "m1",
+              "available_times": [
+                "09:00"
+              ],
+              "roles": [
+                "front",
+                "support"
+              ]
+            }
+          ],
+          "slots": [
+            {
+              "id": "s1",
+              "time": "09:00",
+              "role": "front",
+              "required": 1
+            },
+            {
+              "id": "s2",
+              "time": "09:00",
+              "role": "support",
+              "required": 1
+            }
+          ]
+        },
+        "constraints": {
+          "max_shifts_per_member": 2
+        }
+      },
+      "error": {
+        "code": "NO_FEASIBLE_SCHEDULE",
+        "message": "给定约束下无可行排班"
+      },
+      "duration_ms": 16,
+      "trace": [
+        {
+          "state": "received",
+          "message": "收到任务",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "interpreting",
+          "message": "解析目标与任务类型",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "searching",
+          "message": "按类型和输入契约检索已批准工具",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "awaiting_tool",
+          "message": "没有匹配工具，已生成结构化规格，等待 B 阶段接手",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "executing",
+          "message": "命中已批准固定工具，复用相同规格和版本",
+          "elapsed_ms": 16
+        },
+        {
+          "state": "infeasible",
+          "message": "给定约束下无可行排班",
+          "elapsed_ms": 16
+        }
+      ],
+      "mode": "mock",
+      "classification_source": "explicit"
+    }
+  },
+  {
+    "case": "T04",
+    "db": "main.sqlite",
+    "pid": 24144,
+    "method": "POST",
+    "path": "/tasks",
+    "request": {
+      "goal": "迎新咨询台值班排班",
+      "data": {
+        "members": [
+          {
+            "id": "m1",
+            "available_times": [
+              "09:00",
+              "10:00"
+            ],
+            "roles": [
+              "front"
+            ]
+          },
+          {
+            "id": "m1",
+            "available_times": [
+              "09:00"
+            ],
+            "roles": [
+              "front",
+              "support"
+            ]
+          },
+          {
+            "id": "m3",
+            "available_times": [
+              "10:00"
+            ],
+            "roles": [
+              "support"
+            ]
+          }
+        ],
+        "slots": [
+          {
+            "id": "s1",
+            "time": "09:00",
+            "role": "front",
+            "required": 1
+          },
+          {
+            "id": "s2",
+            "time": "09:00",
+            "role": "support",
+            "required": 1
+          },
+          {
+            "id": "s3",
+            "time": "10:00",
+            "role": "support",
+            "required": 1
+          }
+        ]
+      },
+      "constraints": {
+        "max_shifts_per_member": 1
+      },
+      "task_type": "schedule"
+    },
+    "http": 201,
+    "response": {
+      "task_id": "182d718e-e017-4210-8ad9-ce83991b7d5e",
+      "trace_id": "182d718e-e017-4210-8ad9-ce83991b7d5e",
+      "status": "invalid_input",
+      "task_type": "schedule",
+      "output": null,
+      "tool_id": null,
+      "version": null,
+      "tool_spec": null,
+      "task_input": null,
+      "error": {
+        "code": "INVALID_INPUT",
+        "message": "成员或岗位 ID 重复"
+      },
+      "duration_ms": 0,
+      "trace": [
+        {
+          "state": "received",
+          "message": "收到任务",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "interpreting",
+          "message": "解析目标与任务类型",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "invalid_input",
+          "message": "成员或岗位 ID 重复",
+          "elapsed_ms": 0
+        }
+      ],
+      "mode": "mock",
+      "classification_source": "explicit"
+    }
+  },
+  {
+    "case": "T05-role",
+    "db": "main.sqlite",
+    "pid": 24144,
+    "method": "POST",
+    "path": "/tasks",
+    "request": {
+      "goal": "迎新咨询台值班排班",
+      "data": {
+        "members": [
+          {
+            "id": "m1",
+            "available_times": [
+              "09:00",
+              "10:00"
+            ],
+            "roles": [
+              "front"
+            ]
+          },
+          {
+            "id": "m2",
+            "available_times": [
+              "09:00"
+            ],
+            "roles": [
+              "front",
+              "support"
+            ]
+          },
+          {
+            "id": "m3",
+            "available_times": [
+              "10:00"
+            ],
+            "roles": [
+              "support"
+            ]
+          }
+        ],
+        "slots": [
+          {
+            "id": "s1",
+            "time": "09:00",
+            "required": 1
+          },
+          {
+            "id": "s2",
+            "time": "09:00",
+            "role": "support",
+            "required": 1
+          },
+          {
+            "id": "s3",
+            "time": "10:00",
+            "role": "support",
+            "required": 1
+          }
+        ]
+      },
+      "constraints": {
+        "max_shifts_per_member": 1
+      },
+      "task_type": "schedule"
+    },
+    "http": 201,
+    "response": {
+      "task_id": "016233c7-6f37-4dc8-9446-f816b87ba6b4",
+      "trace_id": "016233c7-6f37-4dc8-9446-f816b87ba6b4",
+      "status": "invalid_input",
+      "task_type": "schedule",
+      "output": null,
+      "tool_id": null,
+      "version": null,
+      "tool_spec": null,
+      "task_input": null,
+      "error": {
+        "code": "INVALID_INPUT",
+        "message": "岗位需要 id、time、role、required"
+      },
+      "duration_ms": 0,
+      "trace": [
+        {
+          "state": "received",
+          "message": "收到任务",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "interpreting",
+          "message": "解析目标与任务类型",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "invalid_input",
+          "message": "岗位需要 id、time、role、required",
+          "elapsed_ms": 0
+        }
+      ],
+      "mode": "mock",
+      "classification_source": "explicit"
+    }
+  },
+  {
+    "case": "T05-limit",
+    "db": "main.sqlite",
+    "pid": 24144,
+    "method": "POST",
+    "path": "/tasks",
+    "request": {
+      "goal": "迎新咨询台值班排班",
+      "data": {
+        "members": [
+          {
+            "id": "m1",
+            "available_times": [
+              "09:00",
+              "10:00"
+            ],
+            "roles": [
+              "front"
+            ]
+          },
+          {
+            "id": "m2",
+            "available_times": [
+              "09:00"
+            ],
+            "roles": [
+              "front",
+              "support"
+            ]
+          },
+          {
+            "id": "m3",
+            "available_times": [
+              "10:00"
+            ],
+            "roles": [
+              "support"
+            ]
+          }
+        ],
+        "slots": [
+          {
+            "id": "s1",
+            "time": "09:00",
+            "role": "front",
+            "required": 12
+          },
+          {
+            "id": "s2",
+            "time": "09:00",
+            "role": "support",
+            "required": 12
+          },
+          {
+            "id": "s3",
+            "time": "10:00",
+            "role": "support",
+            "required": 1
+          }
+        ]
+      },
+      "constraints": {
+        "max_shifts_per_member": 1
+      },
+      "task_type": "schedule"
+    },
+    "http": 201,
+    "response": {
+      "task_id": "e4b64308-c06c-48a1-93c0-e33e78726606",
+      "trace_id": "e4b64308-c06c-48a1-93c0-e33e78726606",
+      "status": "invalid_input",
+      "task_type": "schedule",
+      "output": null,
+      "tool_id": null,
+      "version": null,
+      "tool_spec": null,
+      "task_input": null,
+      "error": {
+        "code": "INVALID_INPUT",
+        "message": "A 阶段最多支持 24 个排班位置"
+      },
+      "duration_ms": 0,
+      "trace": [
+        {
+          "state": "received",
+          "message": "收到任务",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "interpreting",
+          "message": "解析目标与任务类型",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "invalid_input",
+          "message": "A 阶段最多支持 24 个排班位置",
+          "elapsed_ms": 0
+        }
+      ],
+      "mode": "mock",
+      "classification_source": "explicit"
+    }
+  },
+  {
+    "case": "T07-same",
+    "db": "main.sqlite",
+    "pid": 24144,
+    "method": "POST",
+    "path": "/tasks/66779edf-6ef2-4a11-949a-c21752335fca/approval",
+    "request": {
+      "approved": true
+    },
+    "http": 200,
+    "response": {
+      "classification_source": "explicit",
+      "duration_ms": 30,
+      "error": null,
+      "mode": "mock",
+      "output": {
+        "assignments": [
+          {
+            "member_id": "m1",
+            "slot_id": "s1"
+          },
+          {
+            "member_id": "m2",
+            "slot_id": "s2"
+          },
+          {
+            "member_id": "m3",
+            "slot_id": "s3"
+          }
+        ]
+      },
+      "status": "succeeded",
+      "task_id": "66779edf-6ef2-4a11-949a-c21752335fca",
+      "task_input": {
+        "constraints": {
+          "max_shifts_per_member": 1
+        },
+        "data": {
+          "members": [
+            {
+              "available_times": [
+                "09:00",
+                "10:00"
+              ],
+              "id": "m1",
+              "roles": [
+                "front"
+              ]
+            },
+            {
+              "available_times": [
+                "09:00"
+              ],
+              "id": "m2",
+              "roles": [
+                "front",
+                "support"
+              ]
+            },
+            {
+              "available_times": [
+                "10:00"
+              ],
+              "id": "m3",
+              "roles": [
+                "support"
+              ]
+            }
+          ],
+          "slots": [
+            {
+              "id": "s1",
+              "required": 1,
+              "role": "front",
+              "time": "09:00"
+            },
+            {
+              "id": "s2",
+              "required": 1,
+              "role": "support",
+              "time": "09:00"
+            },
+            {
+              "id": "s3",
+              "required": 1,
+              "role": "support",
+              "time": "10:00"
+            }
+          ]
+        }
+      },
+      "task_type": "schedule",
+      "tool_id": "campus.schedule",
+      "tool_spec": null,
+      "trace": [
+        {
+          "elapsed_ms": 0,
+          "message": "收到任务",
+          "state": "received"
+        },
+        {
+          "elapsed_ms": 0,
+          "message": "解析目标与任务类型",
+          "state": "interpreting"
+        },
+        {
+          "elapsed_ms": 0,
+          "message": "按类型和输入契约检索已批准工具",
+          "state": "searching"
+        },
+        {
+          "elapsed_ms": 0,
+          "message": "没有匹配工具，已生成结构化规格，等待 B 阶段接手",
+          "state": "awaiting_tool"
+        },
+        {
+          "elapsed_ms": 15,
+          "message": "固定白名单候选已验证，待人工审批；未调用代码生成模型",
+          "state": "awaiting_tool"
+        },
+        {
+          "elapsed_ms": 30,
+          "message": "人工批准，执行已验证固定工具",
+          "state": "executing"
+        },
+        {
+          "elapsed_ms": 30,
+          "message": "固定白名单工具执行成功",
+          "state": "succeeded"
+        }
+      ],
+      "trace_id": "66779edf-6ef2-4a11-949a-c21752335fca",
+      "version": "1.0.0"
+    }
+  },
+  {
+    "case": "T07-opposite",
+    "db": "main.sqlite",
+    "pid": 24144,
+    "method": "POST",
+    "path": "/tasks/66779edf-6ef2-4a11-949a-c21752335fca/approval",
+    "request": {
+      "approved": false
+    },
+    "http": 409,
+    "response": {
+      "detail": "APPROVAL_ALREADY_DECIDED"
+    }
+  },
+  {
+    "case": "T07-after",
+    "db": "main.sqlite",
+    "pid": 24144,
+    "method": "GET",
+    "path": "/tasks/66779edf-6ef2-4a11-949a-c21752335fca",
+    "request": null,
+    "http": 200,
+    "response": {
+      "classification_source": "explicit",
+      "duration_ms": 30,
+      "error": null,
+      "mode": "mock",
+      "output": {
+        "assignments": [
+          {
+            "member_id": "m1",
+            "slot_id": "s1"
+          },
+          {
+            "member_id": "m2",
+            "slot_id": "s2"
+          },
+          {
+            "member_id": "m3",
+            "slot_id": "s3"
+          }
+        ]
+      },
+      "status": "succeeded",
+      "task_id": "66779edf-6ef2-4a11-949a-c21752335fca",
+      "task_input": {
+        "constraints": {
+          "max_shifts_per_member": 1
+        },
+        "data": {
+          "members": [
+            {
+              "available_times": [
+                "09:00",
+                "10:00"
+              ],
+              "id": "m1",
+              "roles": [
+                "front"
+              ]
+            },
+            {
+              "available_times": [
+                "09:00"
+              ],
+              "id": "m2",
+              "roles": [
+                "front",
+                "support"
+              ]
+            },
+            {
+              "available_times": [
+                "10:00"
+              ],
+              "id": "m3",
+              "roles": [
+                "support"
+              ]
+            }
+          ],
+          "slots": [
+            {
+              "id": "s1",
+              "required": 1,
+              "role": "front",
+              "time": "09:00"
+            },
+            {
+              "id": "s2",
+              "required": 1,
+              "role": "support",
+              "time": "09:00"
+            },
+            {
+              "id": "s3",
+              "required": 1,
+              "role": "support",
+              "time": "10:00"
+            }
+          ]
+        }
+      },
+      "task_type": "schedule",
+      "tool_id": "campus.schedule",
+      "tool_spec": null,
+      "trace": [
+        {
+          "elapsed_ms": 0,
+          "message": "收到任务",
+          "state": "received"
+        },
+        {
+          "elapsed_ms": 0,
+          "message": "解析目标与任务类型",
+          "state": "interpreting"
+        },
+        {
+          "elapsed_ms": 0,
+          "message": "按类型和输入契约检索已批准工具",
+          "state": "searching"
+        },
+        {
+          "elapsed_ms": 0,
+          "message": "没有匹配工具，已生成结构化规格，等待 B 阶段接手",
+          "state": "awaiting_tool"
+        },
+        {
+          "elapsed_ms": 15,
+          "message": "固定白名单候选已验证，待人工审批；未调用代码生成模型",
+          "state": "awaiting_tool"
+        },
+        {
+          "elapsed_ms": 30,
+          "message": "人工批准，执行已验证固定工具",
+          "state": "executing"
+        },
+        {
+          "elapsed_ms": 30,
+          "message": "固定白名单工具执行成功",
+          "state": "succeeded"
+        }
+      ],
+      "trace_id": "66779edf-6ef2-4a11-949a-c21752335fca",
+      "version": "1.0.0"
+    }
+  },
+  {
+    "case": "health",
+    "db": "main.sqlite",
+    "pid": 24176,
+    "method": "GET",
+    "path": "/health",
+    "request": null,
+    "http": 200,
+    "response": {
+      "status": "ok",
+      "mode": "mock",
+      "stage": "B"
+    }
+  },
+  {
+    "case": "T08-get",
+    "db": "main.sqlite",
+    "pid": 24176,
+    "method": "GET",
+    "path": "/tasks/66779edf-6ef2-4a11-949a-c21752335fca",
+    "request": null,
+    "http": 200,
+    "response": {
+      "classification_source": "explicit",
+      "duration_ms": 30,
+      "error": null,
+      "mode": "mock",
+      "output": {
+        "assignments": [
+          {
+            "member_id": "m1",
+            "slot_id": "s1"
+          },
+          {
+            "member_id": "m2",
+            "slot_id": "s2"
+          },
+          {
+            "member_id": "m3",
+            "slot_id": "s3"
+          }
+        ]
+      },
+      "status": "succeeded",
+      "task_id": "66779edf-6ef2-4a11-949a-c21752335fca",
+      "task_input": {
+        "constraints": {
+          "max_shifts_per_member": 1
+        },
+        "data": {
+          "members": [
+            {
+              "available_times": [
+                "09:00",
+                "10:00"
+              ],
+              "id": "m1",
+              "roles": [
+                "front"
+              ]
+            },
+            {
+              "available_times": [
+                "09:00"
+              ],
+              "id": "m2",
+              "roles": [
+                "front",
+                "support"
+              ]
+            },
+            {
+              "available_times": [
+                "10:00"
+              ],
+              "id": "m3",
+              "roles": [
+                "support"
+              ]
+            }
+          ],
+          "slots": [
+            {
+              "id": "s1",
+              "required": 1,
+              "role": "front",
+              "time": "09:00"
+            },
+            {
+              "id": "s2",
+              "required": 1,
+              "role": "support",
+              "time": "09:00"
+            },
+            {
+              "id": "s3",
+              "required": 1,
+              "role": "support",
+              "time": "10:00"
+            }
+          ]
+        }
+      },
+      "task_type": "schedule",
+      "tool_id": "campus.schedule",
+      "tool_spec": null,
+      "trace": [
+        {
+          "elapsed_ms": 0,
+          "message": "收到任务",
+          "state": "received"
+        },
+        {
+          "elapsed_ms": 0,
+          "message": "解析目标与任务类型",
+          "state": "interpreting"
+        },
+        {
+          "elapsed_ms": 0,
+          "message": "按类型和输入契约检索已批准工具",
+          "state": "searching"
+        },
+        {
+          "elapsed_ms": 0,
+          "message": "没有匹配工具，已生成结构化规格，等待 B 阶段接手",
+          "state": "awaiting_tool"
+        },
+        {
+          "elapsed_ms": 15,
+          "message": "固定白名单候选已验证，待人工审批；未调用代码生成模型",
+          "state": "awaiting_tool"
+        },
+        {
+          "elapsed_ms": 30,
+          "message": "人工批准，执行已验证固定工具",
+          "state": "executing"
+        },
+        {
+          "elapsed_ms": 30,
+          "message": "固定白名单工具执行成功",
+          "state": "succeeded"
+        }
+      ],
+      "trace_id": "66779edf-6ef2-4a11-949a-c21752335fca",
+      "version": "1.0.0"
+    }
+  },
+  {
+    "case": "T08-tools",
+    "db": "main.sqlite",
+    "pid": 24176,
+    "method": "GET",
+    "path": "/tools",
+    "request": null,
+    "http": 200,
+    "response": {
+      "tools": [
+        {
+          "applicability": [
+            "最多 16 人、12 个岗位时段、24 个排班位置",
+            "所有岗位必须满足所需人数；无解时返回 infeasible"
+          ],
+          "description": "在可用时间、岗位资格、同一时段不重复及每人班次上限约束下安排所有岗位。",
+          "input_schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "additionalProperties": false,
+            "properties": {
+              "constraints": {
+                "additionalProperties": false,
+                "properties": {
+                  "max_shifts_per_member": {
+                    "maximum": 12,
+                    "minimum": 1,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "max_shifts_per_member"
+                ],
+                "type": "object"
+              },
+              "data": {
+                "additionalProperties": false,
+                "properties": {
+                  "members": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "available_times": {
+                          "items": {
+                            "maxLength": 80,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "maxItems": 32,
+                          "minItems": 1,
+                          "type": "array"
+                        },
+                        "id": {
+                          "maxLength": 80,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "roles": {
+                          "items": {
+                            "maxLength": 80,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "maxItems": 32,
+                          "minItems": 1,
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "available_times",
+                        "roles"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 16,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "slots": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "maxLength": 80,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "required": {
+                          "maximum": 16,
+                          "minimum": 1,
+                          "type": "integer"
+                        },
+                        "role": {
+                          "maxLength": 80,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "time": {
+                          "maxLength": 80,
+                          "minLength": 1,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "time",
+                        "role",
+                        "required"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 12,
+                    "minItems": 1,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "members",
+                  "slots"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "data",
+              "constraints"
+            ],
+            "type": "object"
+          },
+          "output_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "assignments": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "member_id": {
+                      "maxLength": 80,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "slot_id": {
+                      "maxLength": 80,
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "slot_id",
+                    "member_id"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "assignments"
+            ],
+            "type": "object"
+          },
+          "permissions": {
+            "filesystem": false,
+            "network": false,
+            "system_operations": false
+          },
+          "task_type": "schedule",
+          "test_cases": [
+            "正常排班",
+            "成员时间冲突",
+            "人员资格不满足",
+            "超出班次上限"
+          ],
+          "tool_id": "campus.schedule",
+          "version": "1.0.0",
+          "status": "approved",
+          "implementation": "vetted_fixed"
+        }
+      ]
+    }
+  },
+  {
+    "case": "T08-reuse",
+    "db": "main.sqlite",
+    "pid": 24176,
+    "method": "POST",
+    "path": "/tasks",
+    "request": {
+      "goal": "迎新咨询台值班排班",
+      "data": {
+        "members": [
+          {
+            "id": "m1",
+            "available_times": [
+              "09:00",
+              "10:00"
+            ],
+            "roles": [
+              "support"
+            ]
+          },
+          {
+            "id": "m2",
+            "available_times": [
+              "09:00"
+            ],
+            "roles": [
+              "front",
+              "support"
+            ]
+          },
+          {
+            "id": "m3",
+            "available_times": [
+              "10:00"
+            ],
+            "roles": [
+              "support"
+            ]
+          }
+        ],
+        "slots": [
+          {
+            "id": "s1",
+            "time": "09:00",
+            "role": "front",
+            "required": 1
+          },
+          {
+            "id": "s2",
+            "time": "09:00",
+            "role": "support",
+            "required": 1
+          },
+          {
+            "id": "s3",
+            "time": "10:00",
+            "role": "support",
+            "required": 1
+          }
+        ]
+      },
+      "constraints": {
+        "max_shifts_per_member": 1
+      },
+      "task_type": "schedule"
+    },
+    "http": 201,
+    "response": {
+      "task_id": "39efca5e-a168-409d-b961-f9ece77c5e11",
+      "trace_id": "39efca5e-a168-409d-b961-f9ece77c5e11",
+      "status": "succeeded",
+      "task_type": "schedule",
+      "output": {
+        "assignments": [
+          {
+            "slot_id": "s2",
+            "member_id": "m1"
+          },
+          {
+            "slot_id": "s1",
+            "member_id": "m2"
+          },
+          {
+            "slot_id": "s3",
+            "member_id": "m3"
+          }
+        ]
+      },
+      "tool_id": "campus.schedule",
+      "version": "1.0.0",
+      "tool_spec": null,
+      "task_input": {
+        "data": {
+          "members": [
+            {
+              "id": "m1",
+              "available_times": [
+                "09:00",
+                "10:00"
+              ],
+              "roles": [
+                "support"
+              ]
+            },
+            {
+              "id": "m2",
+              "available_times": [
+                "09:00"
+              ],
+              "roles": [
+                "front",
+                "support"
+              ]
+            },
+            {
+              "id": "m3",
+              "available_times": [
+                "10:00"
+              ],
+              "roles": [
+                "support"
+              ]
+            }
+          ],
+          "slots": [
+            {
+              "id": "s1",
+              "time": "09:00",
+              "role": "front",
+              "required": 1
+            },
+            {
+              "id": "s2",
+              "time": "09:00",
+              "role": "support",
+              "required": 1
+            },
+            {
+              "id": "s3",
+              "time": "10:00",
+              "role": "support",
+              "required": 1
+            }
+          ]
+        },
+        "constraints": {
+          "max_shifts_per_member": 1
+        }
+      },
+      "error": null,
+      "duration_ms": 15,
+      "trace": [
+        {
+          "state": "received",
+          "message": "收到任务",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "interpreting",
+          "message": "解析目标与任务类型",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "searching",
+          "message": "按类型和输入契约检索已批准工具",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "awaiting_tool",
+          "message": "没有匹配工具，已生成结构化规格，等待 B 阶段接手",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "executing",
+          "message": "命中已批准固定工具，复用相同规格和版本",
+          "elapsed_ms": 15
+        },
+        {
+          "state": "succeeded",
+          "message": "固定白名单工具执行成功",
+          "elapsed_ms": 15
+        }
+      ],
+      "mode": "mock",
+      "classification_source": "explicit"
+    }
+  },
+  {
+    "case": "T10-get",
+    "db": "main.sqlite",
+    "pid": 24176,
+    "method": "GET",
+    "path": "/tasks/66779edf-6ef2-4a11-949a-c21752335fca",
+    "request": null,
+    "http": 200,
+    "response": {
+      "classification_source": "explicit",
+      "duration_ms": 30,
+      "error": null,
+      "mode": "mock",
+      "output": {
+        "assignments": [
+          {
+            "member_id": "m1",
+            "slot_id": "s1"
+          },
+          {
+            "member_id": "m2",
+            "slot_id": "s2"
+          },
+          {
+            "member_id": "m3",
+            "slot_id": "s3"
+          }
+        ]
+      },
+      "status": "succeeded",
+      "task_id": "66779edf-6ef2-4a11-949a-c21752335fca",
+      "task_input": {
+        "constraints": {
+          "max_shifts_per_member": 1
+        },
+        "data": {
+          "members": [
+            {
+              "available_times": [
+                "09:00",
+                "10:00"
+              ],
+              "id": "m1",
+              "roles": [
+                "front"
+              ]
+            },
+            {
+              "available_times": [
+                "09:00"
+              ],
+              "id": "m2",
+              "roles": [
+                "front",
+                "support"
+              ]
+            },
+            {
+              "available_times": [
+                "10:00"
+              ],
+              "id": "m3",
+              "roles": [
+                "support"
+              ]
+            }
+          ],
+          "slots": [
+            {
+              "id": "s1",
+              "required": 1,
+              "role": "front",
+              "time": "09:00"
+            },
+            {
+              "id": "s2",
+              "required": 1,
+              "role": "support",
+              "time": "09:00"
+            },
+            {
+              "id": "s3",
+              "required": 1,
+              "role": "support",
+              "time": "10:00"
+            }
+          ]
+        }
+      },
+      "task_type": "schedule",
+      "tool_id": "campus.schedule",
+      "tool_spec": null,
+      "trace": [
+        {
+          "elapsed_ms": 0,
+          "message": "收到任务",
+          "state": "received"
+        },
+        {
+          "elapsed_ms": 0,
+          "message": "解析目标与任务类型",
+          "state": "interpreting"
+        },
+        {
+          "elapsed_ms": 0,
+          "message": "按类型和输入契约检索已批准工具",
+          "state": "searching"
+        },
+        {
+          "elapsed_ms": 0,
+          "message": "没有匹配工具，已生成结构化规格，等待 B 阶段接手",
+          "state": "awaiting_tool"
+        },
+        {
+          "elapsed_ms": 15,
+          "message": "固定白名单候选已验证，待人工审批；未调用代码生成模型",
+          "state": "awaiting_tool"
+        },
+        {
+          "elapsed_ms": 30,
+          "message": "人工批准，执行已验证固定工具",
+          "state": "executing"
+        },
+        {
+          "elapsed_ms": 30,
+          "message": "固定白名单工具执行成功",
+          "state": "succeeded"
+        }
+      ],
+      "trace_id": "66779edf-6ef2-4a11-949a-c21752335fca",
+      "version": "1.0.0"
+    }
+  },
+  {
+    "case": "T10-unknown",
+    "db": "main.sqlite",
+    "pid": 24176,
+    "method": "GET",
+    "path": "/tasks/unknown",
+    "request": null,
+    "http": 404,
+    "response": {
+      "detail": "TASK_NOT_FOUND"
+    }
+  },
+  {
+    "case": "E404",
+    "db": "main.sqlite",
+    "pid": 24176,
+    "method": "POST",
+    "path": "/tasks/unknown/approval",
+    "request": {
+      "approved": true
+    },
+    "http": 404,
+    "response": {
+      "detail": "TASK_NOT_FOUND"
+    }
+  },
+  {
+    "case": "future",
+    "db": "main.sqlite",
+    "pid": 24176,
+    "method": "POST",
+    "path": "/tasks",
+    "request": {
+      "goal": "迎新咨询台值班排班",
+      "data": {
+        "members": [
+          {
+            "id": "m1",
+            "available_times": [
+              "09:00",
+              "10:00"
+            ],
+            "roles": [
+              "front"
+            ]
+          },
+          {
+            "id": "m2",
+            "available_times": [
+              "09:00"
+            ],
+            "roles": [
+              "front",
+              "support"
+            ]
+          },
+          {
+            "id": "m3",
+            "available_times": [
+              "10:00"
+            ],
+            "roles": [
+              "support"
+            ]
+          }
+        ],
+        "slots": [
+          {
+            "id": "s1",
+            "time": "09:00",
+            "role": "front",
+            "required": 1
+          },
+          {
+            "id": "s2",
+            "time": "09:00",
+            "role": "support",
+            "required": 1
+          },
+          {
+            "id": "s3",
+            "time": "10:00",
+            "role": "support",
+            "required": 1
+          }
+        ]
+      },
+      "constraints": {
+        "max_shifts_per_member": 1
+      },
+      "task_type": "interview_schedule"
+    },
+    "http": 201,
+    "response": {
+      "task_id": "44e2989e-f06e-4438-b31e-4cec528b4142",
+      "trace_id": "44e2989e-f06e-4438-b31e-4cec528b4142",
+      "status": "needs_clarification",
+      "task_type": null,
+      "output": null,
+      "tool_id": null,
+      "version": null,
+      "tool_spec": null,
+      "task_input": null,
+      "error": null,
+      "duration_ms": 0,
+      "trace": [
+        {
+          "state": "received",
+          "message": "收到任务",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "interpreting",
+          "message": "解析目标与任务类型",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "needs_clarification",
+          "message": "仅支持 schedule 或 table_summary，请明确任务类型",
+          "elapsed_ms": 0
+        }
+      ],
+      "mode": "mock",
+      "classification_source": "explicit"
+    }
+  },
+  {
+    "case": "sum",
+    "db": "main.sqlite",
+    "pid": 24176,
+    "method": "POST",
+    "path": "/tasks",
+    "request": {
+      "goal": "统计校园社团活动分类",
+      "data": {
+        "rows": [
+          {
+            "category": "sports",
+            "hours": 2
+          },
+          {
+            "category": "arts",
+            "hours": 1
+          },
+          {
+            "category": "sports",
+            "hours": 3
+          }
+        ]
+      },
+      "constraints": {
+        "operation": "sum",
+        "group_by": "category",
+        "field": "hours"
+      }
+    },
+    "http": 201,
+    "response": {
+      "task_id": "9e65d303-c2b5-46c2-980f-5eab3cdfd114",
+      "trace_id": "9e65d303-c2b5-46c2-980f-5eab3cdfd114",
+      "status": "awaiting_tool",
+      "task_type": "table_summary",
+      "output": null,
+      "tool_id": "campus.table_summary",
+      "version": "1.0.0",
+      "tool_spec": {
+        "tool_id": "campus.table_summary",
+        "version": "1.0.0",
+        "task_type": "table_summary",
+        "description": "按指定列对校园表格进行分组计数或数值求和。",
+        "input_schema": {
+          "type": "object",
+          "required": [
+            "data",
+            "constraints"
+          ],
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "rows"
+              ],
+              "properties": {
+                "rows": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  },
+                  "minItems": 1,
+                  "maxItems": 100
+                }
+              },
+              "additionalProperties": false
+            },
+            "constraints": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "required": [
+                    "operation",
+                    "group_by"
+                  ],
+                  "properties": {
+                    "operation": {
+                      "const": "count"
+                    },
+                    "group_by": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "operation",
+                    "group_by",
+                    "field"
+                  ],
+                  "properties": {
+                    "operation": {
+                      "const": "sum"
+                    },
+                    "group_by": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80
+                    },
+                    "field": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "https://json-schema.org/draft/2020-12/schema"
+        },
+        "output_schema": {
+          "type": "object",
+          "required": [
+            "groups"
+          ],
+          "properties": {
+            "groups": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "group",
+                  "value"
+                ],
+                "properties": {
+                  "group": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "value": {
+                    "type": "number"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "applicability": [
+          "最多 100 行",
+          "分组列为非空字符串；求和列必须为有限数值"
+        ],
+        "test_cases": [
+          "分组计数",
+          "分组求和",
+          "缺少列",
+          "非数字求和"
+        ],
+        "permissions": {
+          "network": false,
+          "filesystem": false,
+          "system_operations": false
+        }
+      },
+      "task_input": {
+        "data": {
+          "rows": [
+            {
+              "hours": 2,
+              "category": "sports"
+            },
+            {
+              "hours": 1,
+              "category": "arts"
+            },
+            {
+              "hours": 3,
+              "category": "sports"
+            }
+          ]
+        },
+        "constraints": {
+          "operation": "sum",
+          "group_by": "category",
+          "field": "hours"
+        }
+      },
+      "error": null,
+      "duration_ms": 16,
+      "trace": [
+        {
+          "state": "received",
+          "message": "收到任务",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "interpreting",
+          "message": "解析目标与任务类型",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "searching",
+          "message": "按类型和输入契约检索已批准工具",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "awaiting_tool",
+          "message": "没有匹配工具，已生成结构化规格，等待 B 阶段接手",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "awaiting_tool",
+          "message": "固定白名单候选已验证，待人工审批；未调用代码生成模型",
+          "elapsed_ms": 16
+        }
+      ],
+      "mode": "mock",
+      "classification_source": "mock"
+    }
+  },
+  {
+    "case": "sum-approved",
+    "db": "main.sqlite",
+    "pid": 24176,
+    "method": "POST",
+    "path": "/tasks/9e65d303-c2b5-46c2-980f-5eab3cdfd114/approval",
+    "request": {
+      "approved": true
+    },
+    "http": 200,
+    "response": {
+      "classification_source": "mock",
+      "duration_ms": 32,
+      "error": null,
+      "mode": "mock",
+      "output": {
+        "groups": [
+          {
+            "group": "arts",
+            "value": 1
+          },
+          {
+            "group": "sports",
+            "value": 5
+          }
+        ]
+      },
+      "status": "succeeded",
+      "task_id": "9e65d303-c2b5-46c2-980f-5eab3cdfd114",
+      "task_input": {
+        "constraints": {
+          "field": "hours",
+          "group_by": "category",
+          "operation": "sum"
+        },
+        "data": {
+          "rows": [
+            {
+              "category": "sports",
+              "hours": 2
+            },
+            {
+              "category": "arts",
+              "hours": 1
+            },
+            {
+              "category": "sports",
+              "hours": 3
+            }
+          ]
+        }
+      },
+      "task_type": "table_summary",
+      "tool_id": "campus.table_summary",
+      "tool_spec": null,
+      "trace": [
+        {
+          "elapsed_ms": 0,
+          "message": "收到任务",
+          "state": "received"
+        },
+        {
+          "elapsed_ms": 0,
+          "message": "解析目标与任务类型",
+          "state": "interpreting"
+        },
+        {
+          "elapsed_ms": 0,
+          "message": "按类型和输入契约检索已批准工具",
+          "state": "searching"
+        },
+        {
+          "elapsed_ms": 0,
+          "message": "没有匹配工具，已生成结构化规格，等待 B 阶段接手",
+          "state": "awaiting_tool"
+        },
+        {
+          "elapsed_ms": 16,
+          "message": "固定白名单候选已验证，待人工审批；未调用代码生成模型",
+          "state": "awaiting_tool"
+        },
+        {
+          "state": "executing",
+          "message": "人工批准，执行已验证固定工具",
+          "elapsed_ms": 32
+        },
+        {
+          "state": "succeeded",
+          "message": "固定白名单工具执行成功",
+          "elapsed_ms": 32
+        }
+      ],
+      "trace_id": "9e65d303-c2b5-46c2-980f-5eab3cdfd114",
+      "version": "1.0.0"
+    }
+  },
+  {
+    "case": "health",
+    "db": "reject.sqlite",
+    "pid": 3592,
+    "method": "GET",
+    "path": "/health",
+    "request": null,
+    "http": 200,
+    "response": {
+      "status": "ok",
+      "mode": "mock",
+      "stage": "B"
+    }
+  },
+  {
+    "case": "T06",
+    "db": "reject.sqlite",
+    "pid": 3592,
+    "method": "POST",
+    "path": "/tasks",
+    "request": {
+      "goal": "迎新咨询台值班排班",
+      "data": {
+        "members": [
+          {
+            "id": "m1",
+            "available_times": [
+              "09:00",
+              "10:00"
+            ],
+            "roles": [
+              "front"
+            ]
+          },
+          {
+            "id": "m2",
+            "available_times": [
+              "09:00"
+            ],
+            "roles": [
+              "front",
+              "support"
+            ]
+          },
+          {
+            "id": "m3",
+            "available_times": [
+              "10:00"
+            ],
+            "roles": [
+              "support"
+            ]
+          }
+        ],
+        "slots": [
+          {
+            "id": "s1",
+            "time": "09:00",
+            "role": "front",
+            "required": 1
+          },
+          {
+            "id": "s2",
+            "time": "09:00",
+            "role": "support",
+            "required": 1
+          },
+          {
+            "id": "s3",
+            "time": "10:00",
+            "role": "support",
+            "required": 1
+          }
+        ]
+      },
+      "constraints": {
+        "max_shifts_per_member": 1
+      },
+      "task_type": "schedule"
+    },
+    "http": 201,
+    "response": {
+      "task_id": "b406cf95-80b2-4d6c-9eef-e011f1726df4",
+      "trace_id": "b406cf95-80b2-4d6c-9eef-e011f1726df4",
+      "status": "awaiting_tool",
+      "task_type": "schedule",
+      "output": null,
+      "tool_id": "campus.schedule",
+      "version": "1.0.0",
+      "tool_spec": {
+        "tool_id": "campus.schedule",
+        "version": "1.0.0",
+        "task_type": "schedule",
+        "description": "在可用时间、岗位资格、同一时段不重复及每人班次上限约束下安排所有岗位。",
+        "input_schema": {
+          "type": "object",
+          "required": [
+            "data",
+            "constraints"
+          ],
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "members",
+                "slots"
+              ],
+              "properties": {
+                "members": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "available_times",
+                      "roles"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "available_times": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 80
+                        },
+                        "minItems": 1,
+                        "maxItems": 32
+                      },
+                      "roles": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 80
+                        },
+                        "minItems": 1,
+                        "maxItems": 32
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "minItems": 1,
+                  "maxItems": 16
+                },
+                "slots": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "time",
+                      "role",
+                      "required"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "time": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "role": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "required": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 16
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "minItems": 1,
+                  "maxItems": 12
+                }
+              },
+              "additionalProperties": false
+            },
+            "constraints": {
+              "type": "object",
+              "required": [
+                "max_shifts_per_member"
+              ],
+              "properties": {
+                "max_shifts_per_member": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 12
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "https://json-schema.org/draft/2020-12/schema"
+        },
+        "output_schema": {
+          "type": "object",
+          "required": [
+            "assignments"
+          ],
+          "properties": {
+            "assignments": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "slot_id",
+                  "member_id"
+                ],
+                "properties": {
+                  "slot_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "member_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "applicability": [
+          "最多 16 人、12 个岗位时段、24 个排班位置",
+          "所有岗位必须满足所需人数；无解时返回 infeasible"
+        ],
+        "test_cases": [
+          "正常排班",
+          "成员时间冲突",
+          "人员资格不满足",
+          "超出班次上限"
+        ],
+        "permissions": {
+          "network": false,
+          "filesystem": false,
+          "system_operations": false
+        }
+      },
+      "task_input": {
+        "data": {
+          "members": [
+            {
+              "id": "m1",
+              "available_times": [
+                "09:00",
+                "10:00"
+              ],
+              "roles": [
+                "front"
+              ]
+            },
+            {
+              "id": "m2",
+              "available_times": [
+                "09:00"
+              ],
+              "roles": [
+                "front",
+                "support"
+              ]
+            },
+            {
+              "id": "m3",
+              "available_times": [
+                "10:00"
+              ],
+              "roles": [
+                "support"
+              ]
+            }
+          ],
+          "slots": [
+            {
+              "id": "s1",
+              "time": "09:00",
+              "role": "front",
+              "required": 1
+            },
+            {
+              "id": "s2",
+              "time": "09:00",
+              "role": "support",
+              "required": 1
+            },
+            {
+              "id": "s3",
+              "time": "10:00",
+              "role": "support",
+              "required": 1
+            }
+          ]
+        },
+        "constraints": {
+          "max_shifts_per_member": 1
+        }
+      },
+      "error": null,
+      "duration_ms": 0,
+      "trace": [
+        {
+          "state": "received",
+          "message": "收到任务",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "interpreting",
+          "message": "解析目标与任务类型",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "searching",
+          "message": "按类型和输入契约检索已批准工具",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "awaiting_tool",
+          "message": "没有匹配工具，已生成结构化规格，等待 B 阶段接手",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "awaiting_tool",
+          "message": "固定白名单候选已验证，待人工审批；未调用代码生成模型",
+          "elapsed_ms": 0
+        }
+      ],
+      "mode": "mock",
+      "classification_source": "explicit"
+    }
+  },
+  {
+    "case": "T06-rejected",
+    "db": "reject.sqlite",
+    "pid": 3592,
+    "method": "POST",
+    "path": "/tasks/b406cf95-80b2-4d6c-9eef-e011f1726df4/approval",
+    "request": {
+      "approved": false
+    },
+    "http": 200,
+    "response": {
+      "classification_source": "explicit",
+      "duration_ms": 0,
+      "error": {
+        "code": "TOOL_REJECTED",
+        "message": "审批拒绝，未执行工具"
+      },
+      "mode": "mock",
+      "output": null,
+      "status": "failed",
+      "task_id": "b406cf95-80b2-4d6c-9eef-e011f1726df4",
+      "task_input": {
+        "constraints": {
+          "max_shifts_per_member": 1
+        },
+        "data": {
+          "members": [
+            {
+              "available_times": [
+                "09:00",
+                "10:00"
+              ],
+              "id": "m1",
+              "roles": [
+                "front"
+              ]
+            },
+            {
+              "available_times": [
+                "09:00"
+              ],
+              "id": "m2",
+              "roles": [
+                "front",
+                "support"
+              ]
+            },
+            {
+              "available_times": [
+                "10:00"
+              ],
+              "id": "m3",
+              "roles": [
+                "support"
+              ]
+            }
+          ],
+          "slots": [
+            {
+              "id": "s1",
+              "required": 1,
+              "role": "front",
+              "time": "09:00"
+            },
+            {
+              "id": "s2",
+              "required": 1,
+              "role": "support",
+              "time": "09:00"
+            },
+            {
+              "id": "s3",
+              "required": 1,
+              "role": "support",
+              "time": "10:00"
+            }
+          ]
+        }
+      },
+      "task_type": "schedule",
+      "tool_id": "campus.schedule",
+      "tool_spec": null,
+      "trace": [
+        {
+          "elapsed_ms": 0,
+          "message": "收到任务",
+          "state": "received"
+        },
+        {
+          "elapsed_ms": 0,
+          "message": "解析目标与任务类型",
+          "state": "interpreting"
+        },
+        {
+          "elapsed_ms": 0,
+          "message": "按类型和输入契约检索已批准工具",
+          "state": "searching"
+        },
+        {
+          "elapsed_ms": 0,
+          "message": "没有匹配工具，已生成结构化规格，等待 B 阶段接手",
+          "state": "awaiting_tool"
+        },
+        {
+          "elapsed_ms": 0,
+          "message": "固定白名单候选已验证，待人工审批；未调用代码生成模型",
+          "state": "awaiting_tool"
+        },
+        {
+          "state": "failed",
+          "message": "审批拒绝，未执行工具",
+          "elapsed_ms": 0
+        }
+      ],
+      "trace_id": "b406cf95-80b2-4d6c-9eef-e011f1726df4",
+      "version": "1.0.0"
+    }
+  },
+  {
+    "case": "T06-tools",
+    "db": "reject.sqlite",
+    "pid": 3592,
+    "method": "GET",
+    "path": "/tools",
+    "request": null,
+    "http": 200,
+    "response": {
+      "tools": []
+    }
+  },
+  {
+    "case": "T06-same",
+    "db": "reject.sqlite",
+    "pid": 3592,
+    "method": "POST",
+    "path": "/tasks/b406cf95-80b2-4d6c-9eef-e011f1726df4/approval",
+    "request": {
+      "approved": false
+    },
+    "http": 200,
+    "response": {
+      "classification_source": "explicit",
+      "duration_ms": 0,
+      "error": {
+        "code": "TOOL_REJECTED",
+        "message": "审批拒绝，未执行工具"
+      },
+      "mode": "mock",
+      "output": null,
+      "status": "failed",
+      "task_id": "b406cf95-80b2-4d6c-9eef-e011f1726df4",
+      "task_input": {
+        "constraints": {
+          "max_shifts_per_member": 1
+        },
+        "data": {
+          "members": [
+            {
+              "available_times": [
+                "09:00",
+                "10:00"
+              ],
+              "id": "m1",
+              "roles": [
+                "front"
+              ]
+            },
+            {
+              "available_times": [
+                "09:00"
+              ],
+              "id": "m2",
+              "roles": [
+                "front",
+                "support"
+              ]
+            },
+            {
+              "available_times": [
+                "10:00"
+              ],
+              "id": "m3",
+              "roles": [
+                "support"
+              ]
+            }
+          ],
+          "slots": [
+            {
+              "id": "s1",
+              "required": 1,
+              "role": "front",
+              "time": "09:00"
+            },
+            {
+              "id": "s2",
+              "required": 1,
+              "role": "support",
+              "time": "09:00"
+            },
+            {
+              "id": "s3",
+              "required": 1,
+              "role": "support",
+              "time": "10:00"
+            }
+          ]
+        }
+      },
+      "task_type": "schedule",
+      "tool_id": "campus.schedule",
+      "tool_spec": null,
+      "trace": [
+        {
+          "elapsed_ms": 0,
+          "message": "收到任务",
+          "state": "received"
+        },
+        {
+          "elapsed_ms": 0,
+          "message": "解析目标与任务类型",
+          "state": "interpreting"
+        },
+        {
+          "elapsed_ms": 0,
+          "message": "按类型和输入契约检索已批准工具",
+          "state": "searching"
+        },
+        {
+          "elapsed_ms": 0,
+          "message": "没有匹配工具，已生成结构化规格，等待 B 阶段接手",
+          "state": "awaiting_tool"
+        },
+        {
+          "elapsed_ms": 0,
+          "message": "固定白名单候选已验证，待人工审批；未调用代码生成模型",
+          "state": "awaiting_tool"
+        },
+        {
+          "elapsed_ms": 0,
+          "message": "审批拒绝，未执行工具",
+          "state": "failed"
+        }
+      ],
+      "trace_id": "b406cf95-80b2-4d6c-9eef-e011f1726df4",
+      "version": "1.0.0"
+    }
+  },
+  {
+    "case": "T06-opposite",
+    "db": "reject.sqlite",
+    "pid": 3592,
+    "method": "POST",
+    "path": "/tasks/b406cf95-80b2-4d6c-9eef-e011f1726df4/approval",
+    "request": {
+      "approved": true
+    },
+    "http": 409,
+    "response": {
+      "detail": "APPROVAL_ALREADY_DECIDED"
+    }
+  },
+  {
+    "case": "T06-retry",
+    "db": "reject.sqlite",
+    "pid": 3592,
+    "method": "POST",
+    "path": "/tasks",
+    "request": {
+      "goal": "迎新咨询台值班排班",
+      "data": {
+        "members": [
+          {
+            "id": "m1",
+            "available_times": [
+              "09:00",
+              "10:00"
+            ],
+            "roles": [
+              "front"
+            ]
+          },
+          {
+            "id": "m2",
+            "available_times": [
+              "09:00"
+            ],
+            "roles": [
+              "front",
+              "support"
+            ]
+          },
+          {
+            "id": "m3",
+            "available_times": [
+              "10:00"
+            ],
+            "roles": [
+              "support"
+            ]
+          }
+        ],
+        "slots": [
+          {
+            "id": "s1",
+            "time": "09:00",
+            "role": "front",
+            "required": 1
+          },
+          {
+            "id": "s2",
+            "time": "09:00",
+            "role": "support",
+            "required": 1
+          },
+          {
+            "id": "s3",
+            "time": "10:00",
+            "role": "support",
+            "required": 1
+          }
+        ]
+      },
+      "constraints": {
+        "max_shifts_per_member": 1
+      },
+      "task_type": "schedule"
+    },
+    "http": 201,
+    "response": {
+      "task_id": "3f7ff85e-4c4a-4304-a4bc-12013be51abf",
+      "trace_id": "3f7ff85e-4c4a-4304-a4bc-12013be51abf",
+      "status": "awaiting_tool",
+      "task_type": "schedule",
+      "output": null,
+      "tool_id": "campus.schedule",
+      "version": "1.0.0",
+      "tool_spec": {
+        "tool_id": "campus.schedule",
+        "version": "1.0.0",
+        "task_type": "schedule",
+        "description": "在可用时间、岗位资格、同一时段不重复及每人班次上限约束下安排所有岗位。",
+        "input_schema": {
+          "type": "object",
+          "required": [
+            "data",
+            "constraints"
+          ],
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "members",
+                "slots"
+              ],
+              "properties": {
+                "members": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "available_times",
+                      "roles"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "available_times": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 80
+                        },
+                        "minItems": 1,
+                        "maxItems": 32
+                      },
+                      "roles": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 80
+                        },
+                        "minItems": 1,
+                        "maxItems": 32
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "minItems": 1,
+                  "maxItems": 16
+                },
+                "slots": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "time",
+                      "role",
+                      "required"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "time": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "role": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "required": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 16
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "minItems": 1,
+                  "maxItems": 12
+                }
+              },
+              "additionalProperties": false
+            },
+            "constraints": {
+              "type": "object",
+              "required": [
+                "max_shifts_per_member"
+              ],
+              "properties": {
+                "max_shifts_per_member": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 12
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "https://json-schema.org/draft/2020-12/schema"
+        },
+        "output_schema": {
+          "type": "object",
+          "required": [
+            "assignments"
+          ],
+          "properties": {
+            "assignments": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "slot_id",
+                  "member_id"
+                ],
+                "properties": {
+                  "slot_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "member_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "applicability": [
+          "最多 16 人、12 个岗位时段、24 个排班位置",
+          "所有岗位必须满足所需人数；无解时返回 infeasible"
+        ],
+        "test_cases": [
+          "正常排班",
+          "成员时间冲突",
+          "人员资格不满足",
+          "超出班次上限"
+        ],
+        "permissions": {
+          "network": false,
+          "filesystem": false,
+          "system_operations": false
+        }
+      },
+      "task_input": {
+        "data": {
+          "members": [
+            {
+              "id": "m1",
+              "available_times": [
+                "09:00",
+                "10:00"
+              ],
+              "roles": [
+                "front"
+              ]
+            },
+            {
+              "id": "m2",
+              "available_times": [
+                "09:00"
+              ],
+              "roles": [
+                "front",
+                "support"
+              ]
+            },
+            {
+              "id": "m3",
+              "available_times": [
+                "10:00"
+              ],
+              "roles": [
+                "support"
+              ]
+            }
+          ],
+          "slots": [
+            {
+              "id": "s1",
+              "time": "09:00",
+              "role": "front",
+              "required": 1
+            },
+            {
+              "id": "s2",
+              "time": "09:00",
+              "role": "support",
+              "required": 1
+            },
+            {
+              "id": "s3",
+              "time": "10:00",
+              "role": "support",
+              "required": 1
+            }
+          ]
+        },
+        "constraints": {
+          "max_shifts_per_member": 1
+        }
+      },
+      "error": null,
+      "duration_ms": 0,
+      "trace": [
+        {
+          "state": "received",
+          "message": "收到任务",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "interpreting",
+          "message": "解析目标与任务类型",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "searching",
+          "message": "按类型和输入契约检索已批准工具",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "awaiting_tool",
+          "message": "没有匹配工具，已生成结构化规格，等待 B 阶段接手",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "awaiting_tool",
+          "message": "固定白名单候选已验证，待人工审批；未调用代码生成模型",
+          "elapsed_ms": 0
+        }
+      ],
+      "mode": "mock",
+      "classification_source": "explicit"
+    }
+  },
+  {
+    "case": "health",
+    "db": "web.sqlite",
+    "pid": 27480,
+    "method": "GET",
+    "path": "/health",
+    "request": null,
+    "http": 200,
+    "response": {
+      "status": "ok",
+      "mode": "mock",
+      "stage": "B"
+    }
+  }
+]

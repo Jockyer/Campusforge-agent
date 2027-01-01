@@ -1,3 +1,5 @@
+> 当前默认运行 B 版。[第一轮启动、审批与联调](../docs/a-round1/README.md) 使用独立的 round1_http.py。下文为 A 阶段历史说明。
+
 # CampusForge — A 阶段交接说明
 
 A 阶段提供有限校园任务的主控 Agent、输入校验、工具协议、已批准模拟工具检索执行、未命中时生成规格、SQLite 任务记录和 FastAPI 接口。**没有接入 Codex，也不执行任何模型生成代码。**
