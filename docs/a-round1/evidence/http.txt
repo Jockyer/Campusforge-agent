@@ -1,0 +1,35 @@
+2026-12-31T23:28:15.023545+08:00 Python 3.12.10 SQLite 3.49.1
+START main.sqlite 24144 http://127.0.0.1:3471
+PASS health B/mock
+PASS T01 empty database
+PASS T01 verified candidate only
+PASS E422 exact boolean, no extra fields, object body
+PASS T01 approved, same task and trace, s1=m1 s2=m2 s3=m3
+PASS T01 approved tool visible
+PASS T02 reuse with changed roles, s1=m2 s2=m1 s3=m3
+PASS E409 unneeded approval
+PASS T03-short
+PASS T03-conflict
+PASS T04
+PASS T05-role
+PASS T05-limit
+PASS T07 same response, opposite 409, rows tasks/tools/decisions = 7/1/1
+T01 task_id 66779edf-6ef2-4a11-949a-c21752335fca
+STOP 24144
+START main.sqlite 24176 http://127.0.0.1:48677
+PASS health B/mock
+PASS T08 full task and registry restored after restart
+PASS T08 reused without another decision, rows = 8/1/1
+PASS T10 GET only, 404 does not create tasks
+PASS I2 task type is not active
+PASS sum approval independent from schedule
+STOP 24176
+START reject.sqlite 3592 http://127.0.0.1:43101
+PASS health B/mock
+PASS T06 reject, no execution, idempotent, resubmission pending
+STOP 3592
+START web.sqlite 27480 http://127.0.0.1:21186
+PASS health B/mock
+PASS v24.18.0 fetch + local Node proxy, shared rewrite, five routes, changed input, 404
+STOP 27480
+OK 38 HTTP records (Python only) 2026-12-31T23:29:09.197231+08:00

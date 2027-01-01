@@ -1,0 +1,52 @@
+{
+  "goal": "安排学生会宣传部招新面试",
+  "task_type": "interview_schedule",
+  "data": {
+    "candidates": [
+      {
+        "id": "c1",
+        "department": "publicity",
+        "available_slots": [
+          "s1"
+        ]
+      },
+      {
+        "id": "c2",
+        "department": "publicity",
+        "available_slots": [
+          "s9"
+        ]
+      }
+    ],
+    "interviewers": [
+      {
+        "id": "i1",
+        "departments": [
+          "publicity"
+        ],
+        "available_slots": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "slots": [
+      {
+        "id": "s1",
+        "start": "09:00",
+        "end": "09:20",
+        "room_id": "R1"
+      },
+      {
+        "id": "s2",
+        "start": "09:20",
+        "end": "09:40",
+        "room_id": "R1"
+      }
+    ]
+  },
+  "constraints": {
+    "panel_size": 1,
+    "max_interviews_per_interviewer": 2
+  }
+}
