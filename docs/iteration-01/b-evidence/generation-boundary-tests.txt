@@ -1,0 +1,91 @@
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_A201_A202_contract_and_dispatch (test_a_i2.InterviewTests.test_A201_A202_contract_and_dispatch) ... ok
+test_J02_no_partial_budget_and_stale_result (test_a_i2.InterviewTests.test_J02_no_partial_budget_and_stale_result) ... ok
+test_J08_offline_fixed_tools (test_a_i2.InterviewTests.test_J08_offline_fixed_tools) ... ok
+test_J01_J03_recompute_restart_and_atomic_write_failure (test_a_i2.WorkbenchTests.test_J01_J03_recompute_restart_and_atomic_write_failure) ... ok
+test_J04_ownership_and_export (test_a_i2.WorkbenchTests.test_J04_ownership_and_export) ... ok
+test_R01_R02_R03_R04_synthetic_tree_and_three_recomputations (test_a_i2.WorkbenchTests.test_R01_R02_R03_R04_synthetic_tree_and_three_recomputations) ... ok
+test_R05_invalidated_report_and_ambiguous_version (test_a_i2.WorkbenchTests.test_R05_invalidated_report_and_ambiguous_version) ... ok
+test_R05_old_trial_grant_is_retained_but_not_reused (test_a_i2.WorkbenchTests.test_R05_old_trial_grant_is_retained_but_not_reused) ... ok
+test_R05_order_by_time_before_registration (test_a_i2.WorkbenchTests.test_R05_order_by_time_before_registration) ... ok
+test_R05_reject_invalid_unauthorized_stale_and_expired (test_a_i2.WorkbenchTests.test_R05_reject_invalid_unauthorized_stale_and_expired) ... ok
+START limits.sqlite 219 http://127.0.0.1:34995
+PASS health B/mock
+test_13_slots_24_places (test_a_round1_limits.ScheduleLimits.test_13_slots_24_places) ... ok
+test_16_members_12_slots_24_places (test_a_round1_limits.ScheduleLimits.test_16_members_12_slots_24_places) ... ok
+test_17_members (test_a_round1_limits.ScheduleLimits.test_17_members) ... ok
+test_25_places (test_a_round1_limits.ScheduleLimits.test_25_places) ... ok
+STOP 219
+test_120_tiny_requests_against_independent_reference (test_b_i2_v05.FixedSolver.test_120_tiny_requests_against_independent_reference) ... ok
+test_fixtures_and_budget (test_b_i2_v05.FixedSolver.test_fixtures_and_budget) ... ok
+test_multi_panels_and_capacity (test_b_i2_v05.FixedSolver.test_multi_panels_and_capacity) ... ok
+test_I01_warning_and_unchanged_input (test_b_i2_v05.SyntheticRule.test_I01_warning_and_unchanged_input) ... ok
+test_bad_params_budget_and_identity (test_b_i2_v05.SyntheticRule.test_bad_params_budget_and_identity) ... ok
+test_boundary_and_reuse (test_b_i2_v05.SyntheticRule.test_boundary_and_reuse) ... ok
+test_match_semantics (test_b_i2_v05.SyntheticRule.test_match_semantics) ... ok
+test_room_change_filter_after_pairs (test_b_i2_v05.SyntheticRule.test_room_change_filter_after_pairs) ... ok
+test_three_sessions_group_then_pair_before_filter (test_b_i2_v05.SyntheticRule.test_three_sessions_group_then_pair_before_filter) ... ok
+test_unknown_operation_field_and_invalid_type (test_b_i2_v05.SyntheticRule.test_unknown_operation_field_and_invalid_type) ... ok
+test_I01_adjacent (test_b_interview_validation.TestA08Fixtures.test_I01_adjacent) ... ok
+test_I02_invalid_reference (test_b_interview_validation.TestA08Fixtures.test_I02_invalid_reference) ... ok
+test_I03_full_search_infeasible (test_b_interview_validation.TestA08Fixtures.test_I03_full_search_infeasible) ... ok
+test_I04_cross_room_overlap (test_b_interview_validation.TestA08Fixtures.test_I04_cross_room_overlap) ... ok
+test_I05_new_input_stale_result (test_b_interview_validation.TestA08Fixtures.test_I05_new_input_stale_result) ... ok
+test_bad_inputs (test_b_interview_validation.TestNegativeOutputs.test_bad_inputs) ... ok
+test_duplicate_slot (test_b_interview_validation.TestNegativeOutputs.test_duplicate_slot) ... ok
+test_forged_ids_and_room (test_b_interview_validation.TestNegativeOutputs.test_forged_ids_and_room) ... ok
+test_multi_member_panel (test_b_interview_validation.TestNegativeOutputs.test_multi_member_panel) ... ok
+test_partial_extra_and_wrong_shape (test_b_interview_validation.TestNegativeOutputs.test_partial_extra_and_wrong_shape) ... ok
+test_unqualified_unavailable_interviewer (test_b_interview_validation.TestNegativeOutputs.test_unqualified_unavailable_interviewer) ... ok
+test_120_seeded_tiny_inputs (test_b_interview_validation.TestTinyExhaustive.test_120_seeded_tiny_inputs) ... ok
+test_correct_full_and_cross_room_trees (test_b_public_candidate_trials.PublicCandidateTrials.test_correct_full_and_cross_room_trees) ... ok
+test_missing_domain_and_wrong_scope (test_b_public_candidate_trials.PublicCandidateTrials.test_missing_domain_and_wrong_scope) ... ok
+test_slot_id_not_a_time_order (test_b_public_candidate_trials.PublicCandidateTrials.test_slot_id_not_a_time_order) ... ok
+test_wrong_group_and_projection_rejected (test_b_public_candidate_trials.PublicCandidateTrials.test_wrong_group_and_projection_rejected) ... ok
+test_actual_a_plus_b_in_mock_classification_mode (test_b_restart.TestDiskRestart.test_actual_a_plus_b_in_mock_classification_mode) ... ok
+test_approval_and_version_survive_process_restart (test_b_restart.TestDiskRestart.test_approval_and_version_survive_process_restart) ... ok
+test_approval_registry_and_changed_input (test_b_round1_acceptance.Round1Acceptance.test_approval_registry_and_changed_input) ... ok
+test_denial_does_not_execute (test_b_round1_acceptance.Round1Acceptance.test_denial_does_not_execute) ... ok
+test_headcount (test_b_round1_acceptance.Round1Acceptance.test_headcount) ... ok
+test_invalid_input_not_approved (test_b_round1_acceptance.Round1Acceptance.test_invalid_input_not_approved) ... ok
+test_normal_and_multi_seat (test_b_round1_acceptance.Round1Acceptance.test_normal_and_multi_seat) ... ok
+test_qualification (test_b_round1_acceptance.Round1Acceptance.test_qualification) ... ok
+test_shift_limit (test_b_round1_acceptance.Round1Acceptance.test_shift_limit) ... ok
+test_time_conflict (test_b_round1_acceptance.Round1Acceptance.test_time_conflict) ... ok
+test_candidate_to_real_registry_synthetic_approval_and_reuse (test_b_rule_generation.GenerationTests.test_candidate_to_real_registry_synthetic_approval_and_reuse) ... ok
+test_exhaustion_never_returns_approval_candidate (test_b_rule_generation.GenerationTests.test_exhaustion_never_returns_approval_candidate) ... ok
+test_provider_error_no_retry_or_fallback (test_b_rule_generation.GenerationTests.test_provider_error_no_retry_or_fallback) ... ok
+test_repair_uses_public_failure_only (test_b_rule_generation.GenerationTests.test_repair_uses_public_failure_only) ... ok
+test_requested_domain_and_invalid_intents (test_b_rule_generation.GenerationTests.test_requested_domain_and_invalid_intents) ... ok
+test_static_invalid_and_oversize_and_duplicate (test_b_rule_generation.GenerationTests.test_static_invalid_and_oversize_and_duplicate) ... ok
+test_valid_for_both_scopes_no_private_payload (test_b_rule_generation.GenerationTests.test_valid_for_both_scopes_no_private_payload) ... ok
+test_request_shape_transport_mock (test_b_rule_generation.TransportTests.test_request_shape_transport_mock) ... ok
+test_transport_rejects_http_and_sanitizes_http_error (test_b_rule_generation.TransportTests.test_transport_rejects_http_and_sanitizes_http_error) ... ok
+test_authorization_failure_stops_remaining_trials (test_b_rule_generation.TrialRunnerTests.test_authorization_failure_stops_remaining_trials) ... ok
+test_five_fresh_rounds_and_usage (test_b_rule_generation.TrialRunnerTests.test_five_fresh_rounds_and_usage) ... ok
+test_classifier_receives_only_goal (test_core.AgentTests.test_classifier_receives_only_goal) ... ok
+test_hit_and_persistence (test_core.AgentTests.test_hit_and_persistence) ... ok
+test_infeasible_schedule (test_core.AgentTests.test_infeasible_schedule) ... ok
+test_invalid_fields (test_core.AgentTests.test_invalid_fields) ... ok
+test_miss_never_executes (test_core.AgentTests.test_miss_never_executes) ... ok
+test_role_and_shift_limit (test_core.AgentTests.test_role_and_shift_limit) ... ok
+test_unknown_and_classifier_failure (test_core.AgentTests.test_unknown_and_classifier_failure) ... ok
+test_auth_error_is_sanitized (test_deepseek.DeepSeekAdapterTests.test_auth_error_is_sanitized) ... ok
+test_direct_uses_process_local_opener (test_deepseek.DeepSeekAdapterTests.test_direct_uses_process_local_opener) ... ok
+test_unknown_model_type_is_not_executed (test_deepseek.DeepSeekAdapterTests.test_unknown_model_type_is_not_executed) ... ok
+test_valid_json_response (test_deepseek.DeepSeekAdapterTests.test_valid_json_response) ... ok
+test_rejection_does_not_execute (test_stage_b.TestHTTP.test_rejection_does_not_execute) ... ok
+test_remote_and_unknown_approval (test_stage_b.TestHTTP.test_remote_and_unknown_approval) ... ok
+test_roster_and_reuse_in_new_app (test_stage_b.TestHTTP.test_roster_and_reuse_in_new_app) ... ok
+test_stage_a_still_returns_409 (test_stage_b.TestHTTP.test_stage_a_still_returns_409) ... ok
+test_table_and_approval_gate (test_stage_b.TestHTTP.test_table_and_approval_gate) ... ok
+test_200_small_against_exhaustive_search (test_stage_b.TestScheduling.test_200_small_against_exhaustive_search) ... ok
+test_two_seats_one_slot_and_shift_limit (test_stage_b.TestScheduling.test_two_seats_one_slot_and_shift_limit) ... ok
+
+----------------------------------------------------------------------
+Ran 79 tests in 13.248s
+
+OK
+v0.5 fixed solver tiny reference: {'succeeded': 32, 'infeasible': 88}
+I2 tiny reference: 120 requests, 32 feasible, 88 infeasible, 6671 enumerated outputs
