@@ -1,6 +1,7 @@
 """A2-04/05. Backend-only admission, no browser-supplied tree or approval state."""
 from contextlib import closing
 from hashlib import sha256
+from importlib.util import find_spec
 import json
 from pathlib import Path
 import re
@@ -9,6 +10,13 @@ import time
 from uuid import uuid4
 
 from .interview import SNAPSHOT, digest
+
+# Changing the admission suite invalidates grants without deleting the audit trail.
+PUBLIC_TRIAL_REVISION = 2
+if find_spec(__package__ + ".b_rule_trials") is not None:
+    from . import b_rule_trials
+else:
+    b_rule_trials = None
 
 
 class Conflict(ValueError):
@@ -25,8 +33,11 @@ def snapshot_key(task):
 def implementation():
     # Invalidate old grants when the running interpreter package is replaced.
     from . import b_rule_engine, b_rule_matching, b_interview_validation
-    return digest([sha256(Path(m.__file__).read_bytes()).hexdigest()
-                   for m in (b_rule_engine, b_rule_matching, b_interview_validation)])
+    modules = [b_rule_engine, b_rule_matching, b_interview_validation]
+    if b_rule_trials is not None:
+        modules.append(b_rule_trials)
+    return digest([PUBLIC_TRIAL_REVISION, [sha256(Path(m.__file__).read_bytes()).hexdigest()
+                                           for m in modules]])
 
 
 def public_trials(tree, scope, rule_hash):
@@ -36,29 +47,47 @@ def public_trials(tree, scope, rule_hash):
     base = 10 if scope == "all_adjacent" else 15
     if not domain["min"] <= base <= domain["max"]:
         raise Conflict("PUBLIC_THRESHOLD_REQUIRED")
-    for gap, room, threshold in ((0, "A", base), (base - 1, "B", base), (base, "B", base),
-                                 (base + 1, "B", base), (12, "A", 15), (12, "B", 15),
-                                 (5, "B", domain["min"]), (5, "B", domain["max"])):
+    trials = (
+        (0, "A", base, "x", "y"), (base - 1, "B", base, "x", "y"),
+        (base, "B", base, "x", "y"), (base + 1, "B", base, "x", "y"),
+        (12, "A", 15, "x", "y"), (12, "B", 15, "x", "y"),
+        (5, "B", domain["min"], "x", "y"), (5, "B", domain["max"], "x", "y"),
+        (15, "B", base, "Z", "A"), (base - 1, "B", base, "Z", "A"),
+    )
+    for gap, room, threshold, first, second in trials:
         if not domain["min"] <= threshold <= domain["max"]:
             continue
-        slots = [{"id": "x", "room_id": "A", "start": "09:00", "end": "09:20"},
-                 {"id": "y", "room_id": room, "start": f"09:{20 + gap:02}", "end": "09:59"}]
+        slots = [{"id": first, "room_id": "A", "start": "09:00", "end": "09:20"},
+                 {"id": second, "room_id": room, "start": f"09:{20 + gap:02}", "end": "09:59"}]
+        if first > second:
+            slots.reverse()  # Neither input order nor ID order is chronological.
         req = {"goal": "public trial", "task_type": "interview_schedule",
                "data": {"slots": slots,
                         "candidates": [{"id": "c" + k, "department": "D", "available_slots": [k]}
-                                       for k in ("x", "y")],
-                        "interviewers": [{"id": "i", "departments": ["D"], "available_slots": ["x", "y"]}]},
+                                       for k in (first, second)],
+                        "interviewers": [{"id": "i", "departments": ["D"], "available_slots": [first, second]}]},
                "constraints": {"panel_size": 1, "max_interviews_per_interviewer": 2}}
         out = {"assignments": [{"candidate_id": "c" + s["id"], "slot_id": s["id"],
                                 "room_id": s["room_id"], "interviewer_ids": ["i"]} for s in slots]}
         actual = run_rule(tree, req, out, {"minimum_gap": threshold}, expected_rule_sha256=rule_hash)
         warning = gap < threshold and (scope == "all_adjacent" or room != "A")
-        expected = [{"interviewer_id": "i", "previous_slot": "x", "next_slot": "y", "actual_gap": gap,
+        expected = [{"interviewer_id": "i", "previous_slot": first, "next_slot": second, "actual_gap": gap,
                      "required_gap": threshold, "shortfall": threshold - gap}] if warning else []
         if actual["rows"] != expected:
             raise Conflict("RULE_VALIDATION_FAILED")
-        report.append(dict(minutes=threshold, gap=gap, different_room=room != "A", warnings=len(expected)))
-    return {"cases": report, "failed": 0}
+        report.append(dict(minutes=threshold, gap=gap, different_room=room != "A",
+                           chronological_slots=[first, second], warnings=len(expected)))
+    result = {"revision": PUBLIC_TRIAL_REVISION, "cases": report, "failed": 0}
+    if b_rule_trials is not None:
+        try:
+            independent = b_rule_trials.validate_public_candidate(tree, scope)
+        except b_rule_trials.PublicValidationError as exc:
+            raise Conflict("RULE_VALIDATION_FAILED") from exc
+        if (independent["failed"] or independent["rule_sha256"] != rule_hash
+                or independent["scope"] != scope or independent["suite_version"] != b_rule_trials.PUBLIC_SUITE_VERSION):
+            raise Conflict("RULE_VALIDATION_FAILED")
+        result["independent"] = independent
+    return result
 
 
 def verified(entry):

@@ -219,6 +219,65 @@ class WorkbenchTests(unittest.TestCase):
             self.assertEqual(len(answer["rows"]), int(room == "R2"))
 
     @unittest.skipUnless(RULES, "requires B rule engine")
+    def test_R05_order_by_time_before_registration(self):
+        from test_b_i2_v05 import synthetic_tree
+        for scope, minutes in (("all_adjacent", 10), ("room_change", 15)):
+            with self.subTest(scope=scope):
+                room = scope == "room_change"
+                wrong = synthetic_tree(room)
+                next(step for step in wrong["steps"] if step["op"] == "sort")["by"] = ["slot_id"]
+                with self.assertRaisesRegex(Conflict, "^RULE_VALIDATION_FAILED$"):
+                    self.propose(room=room, tree=wrong)
+                rid = self.propose(room=room)  # Failed admission must leave 1.0.0 free.
+                self.login("root")
+                report = self.registry.review(rid)["report"]
+                self.assertEqual([c["warnings"] for c in report["cases"]
+                                  if c["chronological_slots"] == ["Z", "A"]], [0, 1])
+                if find_spec("campusforge.b_rule_trials"):
+                    from campusforge import b_rule_trials
+                    self.assertEqual(report["independent"]["suite_version"], "interview-public-v2")
+                    error = b_rule_trials.PublicValidationError("public check failed")
+                    with patch.object(b_rule_trials, "validate_public_candidate", side_effect=error):
+                        self.assertEqual(self.decision(rid).status_code, 409)
+                self.assertEqual(self.decision(rid).status_code, 200)
+                self.login("alice")
+                for gap in (15, minutes - 1):
+                    data = sample("I01")
+                    rows = data["data"]
+                    rows["slots"][0]["id"] = "Z"
+                    rows["slots"][1].update(id="A", room_id="R2", start=f"09:{20 + gap}", end="09:55")
+                    rows["slots"].reverse()
+                    for candidate, sid in zip(rows["candidates"], ("Z", "A")):
+                        candidate["available_slots"] = [sid]
+                    rows["interviewers"][0]["available_slots"] = ["A", "Z"]
+                    answer = self.check(self.submit(data), filter=scope, minutes=minutes).json()
+                    self.assertEqual(answer["rule_id"], rid)
+                    expected = [] if gap >= minutes else [
+                        dict(interviewer_id="i1", previous_slot="Z", next_slot="A",
+                             actual_gap=gap, required_gap=minutes, shortfall=minutes-gap)]
+                    self.assertEqual(answer["rows"], expected)
+
+    @unittest.skipUnless(RULES, "requires B rule engine")
+    def test_R05_old_trial_grant_is_retained_but_not_reused(self):
+        with patch("campusforge.trial_rules.PUBLIC_TRIAL_REVISION", 1):
+            old = self.propose()
+            self.login("root")
+            self.assertEqual(self.decision(old).status_code, 200)
+            self.login("alice")
+            self.assertEqual(self.check(self.first).json()["rule_id"], old)
+        self.start()
+        self.assertEqual(self.check(self.first).json()["action"], "generate")
+        with closing(self.registry.connect()) as db:
+            self.assertEqual(db.execute("SELECT decision FROM trial_rules WHERE id=?", (old,)).fetchone(), (1,))
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM trial_calls WHERE rule_id=?", (old,)).fetchone(), (1,))
+        new = self.propose("1.0.1")
+        self.assertEqual(self.check(self.first).json()["action"], "generate")
+        self.login("root")
+        self.assertEqual(self.decision(new).status_code, 200)
+        self.login("alice")
+        self.assertEqual(self.check(self.first).json()["rule_id"], new)
+
+    @unittest.skipUnless(RULES, "requires B rule engine")
     def test_R05_reject_invalid_unauthorized_stale_and_expired(self):
         from test_b_i2_v05 import synthetic_tree
         from campusforge.b_rule_engine import RuleBudgetError
