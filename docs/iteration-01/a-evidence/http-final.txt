@@ -1,0 +1,52 @@
+2027-01-01T23:37:53.012823+08:00 Python 3.12.10 SQLite 3.49.1
+START main.sqlite 20356 http://127.0.0.1:8086
+PASS health B/mock
+PASS T01 empty database
+PASS T01 verified candidate only
+PASS E422 exact boolean, no extra fields, object body
+PASS T01 approved, same task and trace, s1=m1 s2=m2 s3=m3
+PASS T01 approved tool visible
+PASS T02 reuse with changed roles, s1=m2 s2=m1 s3=m3
+PASS E409 unneeded approval
+PASS T03-short
+PASS T03-conflict
+PASS T04
+PASS T05-role
+PASS T05-limit
+PASS T07 same response, opposite 409, rows tasks/tools/decisions = 7/1/1
+T01 task_id 80cdb2f0-5012-4ec6-871d-9646c40fd4a0
+STOP 20356
+START main.sqlite 32304 http://127.0.0.1:34729
+PASS health B/mock
+PASS T08 full task and registry restored after restart
+PASS T08 reused without another decision, rows = 8/1/1
+PASS T10 GET only, 404 does not create tasks
+PASS unknown type
+PASS schedule is not interview data
+PASS I01
+PASS I01 snapshot
+PASS I02
+PASS I02 snapshot
+PASS I03
+PASS I03 snapshot
+PASS I04
+PASS I04 snapshot
+PASS I05
+PASS I05 snapshot
+PASS sum approval independent from schedule
+STOP 32304
+START main.sqlite 7332 http://127.0.0.1:7751
+PASS health B/mock
+PASS J03 new version
+PASS J03 I01 unchanged across process restart
+PASS J03 I05 unchanged across process restart
+STOP 7332
+START reject.sqlite 38756 http://127.0.0.1:20210
+PASS health B/mock
+PASS T06 reject, no execution, idempotent, resubmission pending
+STOP 38756
+START web.sqlite 19252 http://127.0.0.1:3878
+PASS health B/mock
+PASS v24.18.0 fetch + local Node proxy, shared rewrite, five routes, changed input, 404
+STOP 19252
+OK 52 HTTP records (Python only) 2027-01-01T23:38:44.776929+08:00

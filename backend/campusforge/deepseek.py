@@ -4,7 +4,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, ProxyHandler, build_opener, urlopen
 
-SUPPORTED = ("schedule", "table_summary")
+CLASSIFIABLE = ("schedule", "table_summary")
+SUPPORTED = (*CLASSIFIABLE, "interview_schedule")  # A-08 requires an explicit type.
 DEFAULT_BASE_URL = "https://agi.tongji.edu.cn/v1"
 DEFAULT_MODEL = "DeepSeek-V4.1-Flash"
 
@@ -62,6 +63,6 @@ def classify(goal: str, mode: str) -> str:
     if choice["finish_reason"] != "stop":
         raise RuntimeError("模型未完成分类")
     result = json.loads(choice["message"]["content"])["task_type"]
-    if result not in (*SUPPORTED, "unknown"):
+    if result not in (*CLASSIFIABLE, "unknown"):
         raise ValueError("模型返回了无效任务类型")
     return result

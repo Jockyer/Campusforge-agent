@@ -92,6 +92,14 @@ def specification(task_type):
         description = "按指定列对校园表格进行分组计数或数值求和。"
         conditions = ["最多 100 行", "分组列为非空字符串；求和列必须为有限数值"]
         tests = ["分组计数", "分组求和", "缺少列", "非数字求和"]
+    elif task_type == "interview_schedule":
+        from .interview import Interview, Output
+        return {"tool_id": "campus.interview_schedule", "task_type": task_type,
+                "version": "interview.fixed.v1", "description": "固定面试排班",
+                "input_schema": Interview.model_json_schema(), "output_schema": Output.model_json_schema(),
+                "applicability": ["同日、不重叠、部门合格、人数与场次约束"],
+                "test_cases": ["I01", "I02", "I03", "I04", "I05"],
+                "permissions": {"network": False, "filesystem": False, "system_operations": False}}
     else:
         raise InputError("不支持的任务类型")
     return {"tool_id": f"campus.{task_type}", "version": "1.0.0", "task_type": task_type,
@@ -160,7 +168,7 @@ class Agent:
             row = db.execute("SELECT result FROM tasks WHERE id = ?", (task_id,)).fetchone()
         return json.loads(row[0]) if row else None
 
-    def submit(self, request):
+    def submit(self, request, *, interview_scope=None):
         task_id = str(uuid4())
         start = time.monotonic()
         result = {"task_id": task_id, "trace_id": task_id, "status": "received", "task_type": None, "output": None,
@@ -176,18 +184,23 @@ class Agent:
 
         event("received", "收到任务")
         try:
-            _require(isinstance(request, dict) and set(request) <= {"goal", "task_type", "data", "constraints"}, "请求字段无效")
-            goal = request.get("goal")
-            _require(isinstance(goal, str) and 0 < len(goal.strip()) <= 500, "goal 必须是 1–500 字符的非空目标")
-            data, constraints = request.get("data"), request.get("constraints")
-            _require(isinstance(data, dict) and isinstance(constraints, dict), "data 与 constraints 必须为对象")
+            _require(isinstance(request, dict), "请求必须为对象")
             event("interpreting", "解析目标与任务类型")
             explicit = request.get("task_type")
             _require(explicit is None or isinstance(explicit, str), "task_type 必须是字符串")
+            if explicit != "interview_schedule":
+                _require(set(request) <= {"goal", "task_type", "data", "constraints"}, "请求字段无效")
+                goal = request.get("goal")
+                _require(isinstance(goal, str) and 0 < len(goal.strip()) <= 500, "goal 必须是 1–500 字符的非空目标")
+                data, constraints = request.get("data"), request.get("constraints")
+                _require(isinstance(data, dict) and isinstance(constraints, dict), "data 与 constraints 必须为对象")
             result["classification_source"] = "explicit" if explicit is not None else self.mode
             task_type = explicit if explicit is not None else self.classifier(goal, self.mode)
-            if task_type not in SUPPORTED:
-                event("needs_clarification", "仅支持 schedule 或 table_summary，请明确任务类型")
+            if explicit == "interview_schedule":
+                from .interview import execute
+                execute(request, result, event)
+            elif task_type not in SUPPORTED or task_type == "interview_schedule":
+                event("needs_clarification", "请明确任务类型，面试须指定 interview_schedule")
             else:
                 result["task_type"] = task_type
                 (validate_schedule if task_type == "schedule" else validate_table)(data, constraints)
@@ -218,4 +231,6 @@ class Agent:
         result["duration_ms"] = round((time.monotonic() - start) * 1000)
         with closing(sqlite3.connect(self.db_path)) as db, db:
             db.execute("INSERT INTO tasks VALUES (?, ?)", (task_id, json.dumps(result, ensure_ascii=False, allow_nan=False)))
+            if interview_scope is not None:
+                db.execute("INSERT INTO interview_scope VALUES (?,?,?)", (task_id, *interview_scope))
         return result

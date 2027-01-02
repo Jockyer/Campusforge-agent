@@ -1,5 +1,6 @@
 import ipaddress
 import os
+import sqlite3
 from pathlib import Path
 
 from fastapi import Body, FastAPI, HTTPException, Request
@@ -37,7 +38,10 @@ def create_app(agent=None, *, stage=None):
 
     @app.post("/tasks", status_code=201)
     def submit(request: dict = Body(...)):
-        return agent.submit(request)
+        try:
+            return agent.submit(request)
+        except sqlite3.Error:
+            raise HTTPException(503, "TASK_STORAGE_UNAVAILABLE") from None
 
     @app.get("/tasks/{task_id}")
     def get_task(task_id: str):

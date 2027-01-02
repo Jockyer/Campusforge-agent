@@ -1,0 +1,425 @@
+[
+  {
+    "case": "I01",
+    "db": "main.sqlite",
+    "pid": 32304,
+    "method": "POST",
+    "path": "/tasks",
+    "request": {
+      "goal": "安排学生会宣传部招新面试",
+      "task_type": "interview_schedule",
+      "data": {
+        "candidates": [
+          {
+            "id": "c1",
+            "department": "publicity",
+            "available_slots": [
+              "s1"
+            ]
+          },
+          {
+            "id": "c2",
+            "department": "publicity",
+            "available_slots": [
+              "s2"
+            ]
+          }
+        ],
+        "interviewers": [
+          {
+            "id": "i1",
+            "departments": [
+              "publicity"
+            ],
+            "available_slots": [
+              "s1",
+              "s2"
+            ]
+          }
+        ],
+        "slots": [
+          {
+            "id": "s1",
+            "start": "09:00",
+            "end": "09:20",
+            "room_id": "R1"
+          },
+          {
+            "id": "s2",
+            "start": "09:20",
+            "end": "09:40",
+            "room_id": "R1"
+          }
+        ]
+      },
+      "constraints": {
+        "panel_size": 1,
+        "max_interviews_per_interviewer": 2
+      }
+    },
+    "http": 201,
+    "response": {
+      "task_id": "d22d592b-7735-4d1d-a256-d0b5774852dd",
+      "trace_id": "d22d592b-7735-4d1d-a256-d0b5774852dd",
+      "status": "succeeded",
+      "task_type": "interview_schedule",
+      "output": {
+        "assignments": [
+          {
+            "candidate_id": "c1",
+            "slot_id": "s1",
+            "room_id": "R1",
+            "interviewer_ids": [
+              "i1"
+            ]
+          },
+          {
+            "candidate_id": "c2",
+            "slot_id": "s2",
+            "room_id": "R1",
+            "interviewer_ids": [
+              "i1"
+            ]
+          }
+        ]
+      },
+      "tool_id": "campus.interview_schedule",
+      "version": "interview.fixed.v1",
+      "tool_spec": null,
+      "task_input": {
+        "goal": "安排学生会宣传部招新面试",
+        "task_type": "interview_schedule",
+        "data": {
+          "candidates": [
+            {
+              "id": "c1",
+              "department": "publicity",
+              "available_slots": [
+                "s1"
+              ]
+            },
+            {
+              "id": "c2",
+              "department": "publicity",
+              "available_slots": [
+                "s2"
+              ]
+            }
+          ],
+          "interviewers": [
+            {
+              "id": "i1",
+              "departments": [
+                "publicity"
+              ],
+              "available_slots": [
+                "s1",
+                "s2"
+              ]
+            }
+          ],
+          "slots": [
+            {
+              "id": "s1",
+              "start": "09:00",
+              "end": "09:20",
+              "room_id": "R1"
+            },
+            {
+              "id": "s2",
+              "start": "09:20",
+              "end": "09:40",
+              "room_id": "R1"
+            }
+          ]
+        },
+        "constraints": {
+          "panel_size": 1,
+          "max_interviews_per_interviewer": 2
+        }
+      },
+      "error": null,
+      "duration_ms": 16,
+      "trace": [
+        {
+          "state": "received",
+          "message": "收到任务",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "interpreting",
+          "message": "解析目标与任务类型",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "executing",
+          "message": "执行固定面试排班",
+          "elapsed_ms": 16
+        },
+        {
+          "state": "succeeded",
+          "message": "完整结果通过独立校验",
+          "elapsed_ms": 16
+        }
+      ],
+      "mode": "mock",
+      "classification_source": "explicit",
+      "input_version": "interview.snapshot.v1",
+      "input_sha256": "d94814d4cc0df3308154a2b4180b094de55a2a60a3d6d06671f2f604eace2b08",
+      "diagnostics": {
+        "solver_version": "interview.fixed.v1",
+        "steps": 10,
+        "max_steps": 200000,
+        "max_seconds": 2.0,
+        "elapsed_ms": 0,
+        "observed_conflicts": {}
+      }
+    },
+    "response_sha256": "1f6c2ee416b7667c01664b5a82e518db6bf215be2621e5df662f6c0939b13ede"
+  },
+  {
+    "case": "I02",
+    "db": "main.sqlite",
+    "pid": 32304,
+    "method": "POST",
+    "path": "/tasks",
+    "request": {
+      "goal": "安排学生会宣传部招新面试",
+      "task_type": "interview_schedule",
+      "data": {
+        "candidates": [
+          {
+            "id": "c1",
+            "department": "publicity",
+            "available_slots": [
+              "s1"
+            ]
+          },
+          {
+            "id": "c2",
+            "department": "publicity",
+            "available_slots": [
+              "s9"
+            ]
+          }
+        ],
+        "interviewers": [
+          {
+            "id": "i1",
+            "departments": [
+              "publicity"
+            ],
+            "available_slots": [
+              "s1",
+              "s2"
+            ]
+          }
+        ],
+        "slots": [
+          {
+            "id": "s1",
+            "start": "09:00",
+            "end": "09:20",
+            "room_id": "R1"
+          },
+          {
+            "id": "s2",
+            "start": "09:20",
+            "end": "09:40",
+            "room_id": "R1"
+          }
+        ]
+      },
+      "constraints": {
+        "panel_size": 1,
+        "max_interviews_per_interviewer": 2
+      }
+    },
+    "http": 201,
+    "response": {
+      "task_id": "4352018d-0071-46cb-bda9-7e44d2a2bc26",
+      "trace_id": "4352018d-0071-46cb-bda9-7e44d2a2bc26",
+      "status": "invalid_input",
+      "task_type": "interview_schedule",
+      "output": null,
+      "tool_id": null,
+      "version": null,
+      "tool_spec": null,
+      "task_input": null,
+      "error": {
+        "code": "INVALID_INPUT",
+        "path": "data.candidates[1].available_slots[0]",
+        "message": "时段不存在或重复 (s9)"
+      },
+      "duration_ms": 0,
+      "trace": [
+        {
+          "state": "received",
+          "message": "收到任务",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "interpreting",
+          "message": "解析目标与任务类型",
+          "elapsed_ms": 0
+        },
+        {
+          "state": "invalid_input",
+          "message": "data.candidates[1].available_slots[0] 时段不存在或重复 (s9)",
+          "elapsed_ms": 0
+        }
+      ],
+      "mode": "mock",
+      "classification_source": "explicit"
+    },
+    "response_sha256": "a94d3b80e1cf1a293a52bbfdf2ac2973ec9ec80cf49acd538b90866adf902d54"
+  },
+  {
+    "case": "I03",
+    "db": "main.sqlite",
+    "pid": 32304,
+    "method": "POST",
+    "path": "/tasks",
+    "http": 201,
+    "response_sha256": "5cfcdb14e8ff0e740f82fcc58cd590d8106ce2e2bbf8058833192901a3b89d75",
+    "response_excerpt": {
+      "task_id": "210c5701-cc64-42c5-93f3-5086af02edf7",
+      "status": "infeasible",
+      "version": "interview.fixed.v1",
+      "input_sha256": "6983bd8c63e8f6eb7b1f1a1211d58ed40a5a3bf45711f5386b1de2e60341c20e",
+      "output": null,
+      "error": {
+        "code": "NO_FEASIBLE_INTERVIEW",
+        "message": "insufficient total slot or interviewer capacity"
+      }
+    }
+  },
+  {
+    "case": "I04",
+    "db": "main.sqlite",
+    "pid": 32304,
+    "method": "POST",
+    "path": "/tasks",
+    "http": 201,
+    "response_sha256": "6c2b5e51bb88aab2ec56b649427f159c39fff9efbbd48fcdccb1693f943c5cd0",
+    "response_excerpt": {
+      "task_id": "284660eb-e082-469c-b858-b18e948470a2",
+      "status": "infeasible",
+      "version": "interview.fixed.v1",
+      "input_sha256": "555789efaaf79dbba2d0d01145f62655761cb6e14ae153382092aca51aa9d08d",
+      "output": null,
+      "error": {
+        "code": "NO_FEASIBLE_INTERVIEW",
+        "message": "exhausted legal choices; observed conflicts are not a unique root cause"
+      }
+    }
+  },
+  {
+    "case": "I05",
+    "db": "main.sqlite",
+    "pid": 32304,
+    "method": "POST",
+    "path": "/tasks",
+    "http": 201,
+    "response_sha256": "80d5345dde363db514dc439cff1400a4957ad6953903735fd23e7b9d63720126",
+    "response_excerpt": {
+      "task_id": "8df3697a-08e2-45c5-8254-2177b18a3cc4",
+      "status": "succeeded",
+      "version": "interview.fixed.v1",
+      "input_sha256": "76cbc8fa1d116d614a348f7b43eea023d2caeb2d6b46d07f4dd11aad8c3bd7ec",
+      "output": {
+        "assignments": [
+          {
+            "candidate_id": "c1",
+            "slot_id": "s2",
+            "room_id": "R1",
+            "interviewer_ids": [
+              "i1"
+            ]
+          },
+          {
+            "candidate_id": "c2",
+            "slot_id": "s1",
+            "room_id": "R1",
+            "interviewer_ids": [
+              "i1"
+            ]
+          }
+        ]
+      },
+      "error": null
+    }
+  },
+  {
+    "case": "I01-restart",
+    "db": "main.sqlite",
+    "pid": 7332,
+    "method": "GET",
+    "path": "/tasks/d22d592b-7735-4d1d-a256-d0b5774852dd",
+    "http": 200,
+    "response_sha256": "1f6c2ee416b7667c01664b5a82e518db6bf215be2621e5df662f6c0939b13ede",
+    "response_excerpt": {
+      "task_id": "d22d592b-7735-4d1d-a256-d0b5774852dd",
+      "status": "succeeded",
+      "version": "interview.fixed.v1",
+      "input_sha256": "d94814d4cc0df3308154a2b4180b094de55a2a60a3d6d06671f2f604eace2b08",
+      "output": {
+        "assignments": [
+          {
+            "candidate_id": "c1",
+            "slot_id": "s1",
+            "room_id": "R1",
+            "interviewer_ids": [
+              "i1"
+            ]
+          },
+          {
+            "candidate_id": "c2",
+            "slot_id": "s2",
+            "room_id": "R1",
+            "interviewer_ids": [
+              "i1"
+            ]
+          }
+        ]
+      },
+      "error": null
+    }
+  },
+  {
+    "case": "I05-restart",
+    "db": "main.sqlite",
+    "pid": 7332,
+    "method": "GET",
+    "path": "/tasks/8df3697a-08e2-45c5-8254-2177b18a3cc4",
+    "http": 200,
+    "response_sha256": "80d5345dde363db514dc439cff1400a4957ad6953903735fd23e7b9d63720126",
+    "response_excerpt": {
+      "task_id": "8df3697a-08e2-45c5-8254-2177b18a3cc4",
+      "status": "succeeded",
+      "version": "interview.fixed.v1",
+      "input_sha256": "76cbc8fa1d116d614a348f7b43eea023d2caeb2d6b46d07f4dd11aad8c3bd7ec",
+      "output": {
+        "assignments": [
+          {
+            "candidate_id": "c1",
+            "slot_id": "s2",
+            "room_id": "R1",
+            "interviewer_ids": [
+              "i1"
+            ]
+          },
+          {
+            "candidate_id": "c2",
+            "slot_id": "s1",
+            "room_id": "R1",
+            "interviewer_ids": [
+              "i1"
+            ]
+          }
+        ]
+      },
+      "error": null
+    }
+  }
+]
